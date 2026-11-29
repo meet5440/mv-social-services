@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.V. Social Services</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:#0b0915;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;
+ padding:30px 12px;
+ background:linear-gradient(135deg,#7928ca,#180e32);
+}
+header h1{font-size:27px}
+.hero{
+ text-align:center;
+ padding:55px 15px;
+ background:radial-gradient(circle,#292044,#0b0915);
+}
+.hero h2{color:#c9a5ff;font-size:30px}
+.hero p{color:#ddd;line-height:1.6}
+button{
+ background:linear-gradient(135deg,#a855f7,#7025d8);
+ color:white;
+ border:0;
+ border-radius:10px;
+ padding:14px 22px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.section-title{text-align:center;margin:35px 0}
+.card{
+ background:linear-gradient(145deg,#29203e,#171326);
+ border:1px solid #7544ad;
+ border-radius:17px;
+ margin:16px;
+ padding:25px 18px;
+ text-align:center;
+ box-shadow:0 8px 25px #0005;
+}
+.card p{color:#ddd;line-height:1.5}
+.price{
+ color:#c9a5ff;
+ font-size:28px;
+ font-weight:bold;
+ margin:15px;
+}
+#orderForm{display:none;text-align:left}
+input,select{
+ width:100%;
+ padding:14px;
+ margin:9px 0 18px;
+ border:1px solid #7651a0;
+ border-radius:8px;
+ background:#171326;
+ color:white;
+ font-size:16px;
+}
+label{font-weight:bold}
+#commission{color:#c9a5ff;font-weight:bold}
+#whatsappLink{
+ display:none;
+ text-align:center;
+ margin-top:18px;
+ padding:15px;
+ background:#168c45;
+ color:white;
+ text-decoration:none;
+ border-radius:10px;
+ font-weight:bold;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>M.V. SOCIAL SERVICES</h1>
+<p>Grow Your Brand • Reach More People</p>
+</header>
+
+<section class="hero">
+<h2>Promote Your Instagram</h2>
+<p>Genuine Influencer & Social Media Promotion</p>
+<button onclick="document.getElementById('services').scrollIntoView()">
+Explore Services
+</button>
+</section>
+
+<h2 class="section-title" id="services">Our Services</h2>
+
+<div class="card">
+<h2>Instagram Story Promotion</h2>
+<p>Promote your brand through sponsored stories.</p>
+<div class="price">₹30</div>
+<button onclick="chooseService('Story Promotion')">Order Now</button>
+</div>
+
+<div class="card">
+<h2>Instagram Reel Promotion</h2>
+<p>Reach more people through genuine reel promotion.</p>
+<div class="price">₹50</div>
+<button onclick="chooseService('Reel Promotion')">Order Now</button>
+</div>
+
+<div class="card">
+<h2>Influencer Promotion</h2>
+<p>Promote your brand through creators.</p>
+<div class="price">₹100</div>
+<button onclick="chooseService('Influencer Promotion')">Order Now</button>
+</div>
+
+<section class="card" id="orderForm">
+<h2>Place Your Order</h2>
+
+<form id="myForm" onsubmit="submitOrder(event)">
+
+<label>Your Name</label>
+<input id="name" type="text"
+placeholder="Enter your name" required>
+
+<label>Instagram Username</label>
+<input id="username" type="text"
+placeholder="@username" required>
+
+<label>Select Service</label>
+<select id="service" onchange="updatePrice()">
+<option value="Story Promotion">Story Promotion - ₹30</option>
+<option value="Reel Promotion">Reel Promotion - ₹50</option>
+<option value="Influencer Promotion">Influencer Promotion - ₹100</option>
+</select>
+
+<h3 id="price">Total Price: ₹30</h3>
+<p id="commission">Estimated 15% Commission: ₹4.50</p>
+
+<button type="submit">Generate WhatsApp Order</button>
+</form>
+
+<a id="whatsappLink" href="#" target="_blank" rel="noopener">
+Open WhatsApp & Send Order
+</a>
+</section>
+
+<footer>
+<p>© 2026 M.V. Social Services</p>
+<p>Genuine Promotion Services</p>
+</footer>
+
+<script>
+const prices={
+ "Story Promotion":30,
+ "Reel Promotion":50,
+ "Influencer Promotion":100
+};
+
+function chooseService(service){
+ document.getElementById("service").value=service;
+ document.getElementById("orderForm").style.display="block";
+ document.getElementById("whatsappLink").style.display="none";
+ updatePrice();
+ document.getElementById("orderForm").scrollIntoView({
+  behavior:"smooth"
+ });
+}
+
+function updatePrice(){
+ const service=document.getElementById("service").value;
+ const price=prices[service];
+ const commission=price*0.15;
+
+ document.getElementById("price").innerText=
+ "Total Price: ₹"+price;
+
+ document.getElementById("commission").innerText=
+ "Estimated 15% Commission: ₹"+commission.toFixed(2);
+
+ document.getElementById("whatsappLink").style.display="none";
+}
+
+
+function submitOrder(event){
+ event.preventDefault();
+
+ const name=document.getElementById("name").value.trim();
+ const username=document.getElementById("username").value.trim();
+ const service=document.getElementById("service").value;
+ const price=prices[service];
+ const commission=price*0.15;
+
+ const message=
+ "New Order - M.V. Social Services\n"+
+ "Name: "+name+"\n"+
+ "Instagram: "+username+"\n"+
+ "Service: "+service+"\n"+
+ "Price: Rs."+price+"\n"+
+ "Estimated 15% Commission: Rs."+commission.toFixed(2);
+
+ const url="https://wa.me/919924633526?text="+encodeURIComponent(message);
+
+ const link=document.getElementById("whatsappLink");
+ link.href=url;
+ link.style.display="block";
+ link.innerText="Open WhatsApp & Send Order";
+
+ link.onclick=function(e){
+   e.preventDefault();
+   window.open(url,"_blank");
+ };
+
+ link.scrollIntoView({behavior:"smooth"});
+}
+
+</script>
+<section id="creator-register">
+  <h2>Creator Registration</h2>
+  <form id="creatorForm">
+    <input type="text" id="creatorName" placeholder="Full Name" required>
+    <input type="text" id="creatorInstagram" placeholder="Instagram Username" required>
+    <input type="tel" id="creatorWhatsapp" placeholder="WhatsApp Number" required>
+    <button type="submit">Register as Creator</button>
+  </form>
+  <p id="creatorMessage"></p>
+</section>
+
+<script>
+document.getElementById("creatorForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  document.getElementById("creatorMessage").textContent =
+    "Registration form ready. Secure account connection is not set up yet.";
+});
+</script>
+</body>
+</html>
