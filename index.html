@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>M.V. Social Services</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -120,7 +122,7 @@ Explore Services
 
 <div class="card">
 <h2>Influencer Promotion</h2>
-<p>Promote your brand through creators.</p>
+<p>Promote your brand through consenting creators.</p>
 <div class="price">₹100</div>
 <button onclick="chooseService('Influencer Promotion')">Order Now</button>
 </div>
@@ -156,13 +158,34 @@ Open WhatsApp & Send Order
 </a>
 </section>
 
+<section class="card" id="creator-register">
+<h2>Creator Registration</h2>
+<p>Creator registration will be available after secure account setup.</p>
+<p>Only creators who freely agree to participate should register.</p>
+</section>
+
 <footer>
 <p>© 2026 M.V. Social Services</p>
 <p>Genuine Promotion Services</p>
 </footer>
 
 <script>
-const prices={
+const SUPABASE_URL =
+"https://vnssatesahscvmxdjdmv.supabase.co";
+
+const SUPABASE_ANON_KEY =
+"sb_publishable_Fyqj9QDEGrC2-eUAPZRyhA_xsa8Znlr";
+
+let supabaseClient = null;
+
+if (window.supabase && window.supabase.createClient) {
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+}
+
+const prices = {
  "Story Promotion":30,
  "Reel Promotion":50,
  "Influencer Promotion":100
@@ -192,7 +215,6 @@ function updatePrice(){
  document.getElementById("whatsappLink").style.display="none";
 }
 
-
 function submitOrder(event){
  event.preventDefault();
 
@@ -217,32 +239,9 @@ function submitOrder(event){
  link.style.display="block";
  link.innerText="Open WhatsApp & Send Order";
 
- link.onclick=function(e){
-   e.preventDefault();
-   window.open(url,"_blank");
- };
-
  link.scrollIntoView({behavior:"smooth"});
 }
-
 </script>
-<section id="creator-register">
-  <h2>Creator Registration</h2>
-  <form id="creatorForm">
-    <input type="text" id="creatorName" placeholder="Full Name" required>
-    <input type="text" id="creatorInstagram" placeholder="Instagram Username" required>
-    <input type="tel" id="creatorWhatsapp" placeholder="WhatsApp Number" required>
-    <button type="submit">Register as Creator</button>
-  </form>
-  <p id="creatorMessage"></p>
-</section>
 
-<script>
-document.getElementById("creatorForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-  document.getElementById("creatorMessage").textContent =
-    "Registration form ready. Secure account connection is not set up yet.";
-});
-</script>
 </body>
 </html>
