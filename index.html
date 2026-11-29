@@ -1,247 +1,214 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="gu">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>M.V. Social Services</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{
  margin:0;
- background:#0b0915;
+ background:#090713;
  color:white;
  font-family:Arial,sans-serif;
 }
 header{
  text-align:center;
- padding:30px 12px;
- background:linear-gradient(135deg,#7928ca,#180e32);
+ padding:35px 15px;
+ background:linear-gradient(120deg,#32106d,#8d24c9,#e12a91);
 }
-header h1{font-size:27px}
-.hero{
- text-align:center;
- padding:55px 15px;
- background:radial-gradient(circle,#292044,#0b0915);
-}
-.hero h2{color:#c9a5ff;font-size:30px}
-.hero p{color:#ddd;line-height:1.6}
-button{
- background:linear-gradient(135deg,#a855f7,#7025d8);
- color:white;
- border:0;
- border-radius:10px;
- padding:14px 22px;
- font-size:16px;
- font-weight:bold;
- cursor:pointer;
-}
-.section-title{text-align:center;margin:35px 0}
+header h1{font-size:28px;margin:0}
+header p{color:#f5dfff}
+main{max-width:750px;margin:auto;padding:15px}
 .card{
- background:linear-gradient(145deg,#29203e,#171326);
- border:1px solid #7544ad;
+ background:#171126;
+ border:1px solid #7138a4;
  border-radius:17px;
- margin:16px;
- padding:25px 18px;
- text-align:center;
- box-shadow:0 8px 25px #0005;
+ padding:20px;
+ margin:16px 0;
+ box-shadow:0 5px 20px #0008;
 }
-.card p{color:#ddd;line-height:1.5}
-.price{
- color:#c9a5ff;
- font-size:28px;
- font-weight:bold;
- margin:15px;
-}
-#orderForm{display:none;text-align:left}
+h2{color:#e7aaff}
 input,select{
  width:100%;
+ padding:13px;
+ margin:8px 0;
+ border-radius:9px;
+ border:1px solid #68459a;
+ background:#0d0a18;
+ color:white;
+}
+button{
+ width:100%;
  padding:14px;
- margin:9px 0 18px;
- border:1px solid #7651a0;
- border-radius:8px;
- background:#171326;
+ margin:7px 0;
+ border:0;
+ border-radius:9px;
+ background:linear-gradient(90deg,#7625ca,#d52b9c);
  color:white;
- font-size:16px;
-}
-label{font-weight:bold}
-#commission{color:#c9a5ff;font-weight:bold}
-#whatsappLink{
- display:none;
- text-align:center;
- margin-top:18px;
- padding:15px;
- background:#168c45;
- color:white;
- text-decoration:none;
- border-radius:10px;
  font-weight:bold;
+ font-size:15px;
 }
-footer{
- text-align:center;
- padding:25px;
- color:#aaa;
+.service{
+ display:flex;
+ justify-content:space-between;
+ padding:15px;
+ margin:10px 0;
+ background:#26163b;
+ border-radius:10px;
 }
+.price{color:#ff9be8;font-weight:bold}
+.small{color:#c5b8d8;font-size:13px;line-height:1.6}
+.hidden{display:none}
+.order{
+ padding:12px;
+ background:#241638;
+ border-radius:10px;
+ margin:10px 0;
+}
+footer{text-align:center;color:#aaa;padding:25px}
 </style>
 </head>
-
 <body>
 
 <header>
-<h1>M.V. SOCIAL SERVICES</h1>
-<p>Grow Your Brand • Reach More People</p>
+<h1>💜 M.V. Social Services</h1>
+<p>Instagram Promotion Platform</p>
 </header>
 
-<section class="hero">
-<h2>Promote Your Instagram</h2>
-<p>Genuine Influencer & Social Media Promotion</p>
-<button onclick="document.getElementById('services').scrollIntoView()">
-Explore Services
-</button>
-</section>
-
-<h2 class="section-title" id="services">Our Services</h2>
+<main>
 
 <div class="card">
-<h2>Instagram Story Promotion</h2>
-<p>Promote your brand through sponsored stories.</p>
-<div class="price">₹30</div>
-<button onclick="chooseService('Story Promotion')">Order Now</button>
+<h2>Welcome 👋</h2>
+<p>તમારા Instagram Page અને Business માટે genuine promotion.</p>
 </div>
 
 <div class="card">
-<h2>Instagram Reel Promotion</h2>
-<p>Reach more people through genuine reel promotion.</p>
-<div class="price">₹50</div>
-<button onclick="chooseService('Reel Promotion')">Order Now</button>
+<h2>Our Services</h2>
+<div class="service">
+<span>Story Promotion</span>
+<span class="price">₹30</span>
+</div>
+<div class="service">
+<span>Reel Promotion</span>
+<span class="price">₹50</span>
+</div>
+<div class="service">
+<span>Influencer Promotion</span>
+<span class="price">₹100</span>
+</div>
+<p class="small">અહીં માત્ર genuine advertising છે. Fake followers, bots અથવા guaranteed engagement નથી.</p>
 </div>
 
 <div class="card">
-<h2>Influencer Promotion</h2>
-<p>Promote your brand through consenting creators.</p>
-<div class="price">₹100</div>
-<button onclick="chooseService('Influencer Promotion')">Order Now</button>
+<h2>Customer Login</h2>
+<input id="customerName" placeholder="તમારું નામ">
+<input id="customerInstagram" placeholder="Instagram Username">
+<input id="customerEmail" type="email" placeholder="Email">
+<button onclick="customerLogin()">Continue</button>
+<p id="loginMessage" class="small"></p>
 </div>
 
-<section class="card" id="orderForm">
+<div class="card hidden" id="orderSection">
 <h2>Place Your Order</h2>
-
-<form id="myForm" onsubmit="submitOrder(event)">
-
-<label>Your Name</label>
-<input id="name" type="text"
-placeholder="Enter your name" required>
-
-<label>Instagram Username</label>
-<input id="username" type="text"
-placeholder="@username" required>
-
-<label>Select Service</label>
-<select id="service" onchange="updatePrice()">
+<select id="service">
 <option value="Story Promotion">Story Promotion - ₹30</option>
 <option value="Reel Promotion">Reel Promotion - ₹50</option>
 <option value="Influencer Promotion">Influencer Promotion - ₹100</option>
 </select>
+<button onclick="placeOrder()">Submit Order</button>
+<p id="orderMessage" class="small"></p>
+</div>
 
-<h3 id="price">Total Price: ₹30</h3>
-<p id="commission">Estimated 15% Commission: ₹4.50</p>
+<div class="card hidden" id="paymentSection">
+<h2>Payment Information</h2>
+<p>FamApp QR અહીં વાલી દ્વારા મંજૂરી મળ્યા પછી ઉમેરવામાં આવશે.</p>
+<div style="background:#26163b;text-align:center;padding:30px;border-radius:12px">
+<h3>QR CODE COMING SOON</h3>
+<p class="small">Payment facility not active</p>
+</div>
+</div>
 
-<button type="submit">Generate WhatsApp Order</button>
-</form>
+<div class="card hidden" id="myOrdersSection">
+<h2>My Orders</h2>
+<div id="myOrders"></div>
+</div>
 
-<a id="whatsappLink" href="#" target="_blank" rel="noopener">
-Open WhatsApp & Send Order
-</a>
-</section>
+<div class="card">
+<h2>Contact Us</h2>
+<p class="small">Promotion વિશે માહિતી માટે સંપર્ક કરો.</p>
+<a href="https://wa.me/" style="color:#efa6ff">WhatsApp</a>
+</div>
 
-<section class="card" id="creator-register">
-<h2>Creator Registration</h2>
-<p>Creator registration will be available after secure account setup.</p>
-<p>Only creators who freely agree to participate should register.</p>
-</section>
+</main>
 
-<footer>
-<p>© 2026 M.V. Social Services</p>
-<p>Genuine Promotion Services</p>
-</footer>
+<footer>© 2026 M.V. Social Services</footer>
 
 <script>
-const SUPABASE_URL =
-"https://vnssatesahscvmxdjdmv.supabase.co";
+let customer=null;
+let orders=[];
 
-const SUPABASE_ANON_KEY =
-"sb_publishable_Fyqj9QDEGrC2-eUAPZRyhA_xsa8Znlr";
+function customerLogin(){
+ const name=document.getElementById("customerName").value.trim();
+ const instagram=document.getElementById("customerInstagram").value.trim();
+ const email=document.getElementById("customerEmail").value.trim();
 
-let supabaseClient = null;
+ if(!name||!instagram||!email){
+  document.getElementById("loginMessage").textContent="બધી માહિતી ભરો.";
+  return;
+ }
 
-if (window.supabase && window.supabase.createClient) {
-  supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
-  );
+ customer={name,instagram,email};
+
+ document.getElementById("loginMessage").textContent="Welcome "+name;
+ document.getElementById("orderSection").classList.remove("hidden");
+ document.getElementById("paymentSection").classList.remove("hidden");
+ document.getElementById("myOrdersSection").classList.remove("hidden");
 }
 
-const prices = {
- "Story Promotion":30,
- "Reel Promotion":50,
- "Influencer Promotion":100
-};
+function placeOrder(){
+ if(!customer){
+  alert("પહેલાં Login કરો.");
+  return;
+ }
 
-function chooseService(service){
- document.getElementById("service").value=service;
- document.getElementById("orderForm").style.display="block";
- document.getElementById("whatsappLink").style.display="none";
- updatePrice();
- document.getElementById("orderForm").scrollIntoView({
-  behavior:"smooth"
+ const service=document.getElementById("service").value;
+ const prices={
+  "Story Promotion":30,
+  "Reel Promotion":50,
+  "Influencer Promotion":100
+ };
+
+ const order={
+  id:Date.now(),
+  instagram:customer.instagram,
+  service:service,
+  amount:prices[service],
+  status:"Pending"
+ };
+
+ orders.push(order);
+ document.getElementById("orderMessage").textContent=
+ "તમારો Demo Order submit થયો છે.";
+ showOrders();
+}
+
+function showOrders(){
+ const box=document.getElementById("myOrders");
+ box.innerHTML="";
+
+ orders.forEach(order=>{
+  const div=document.createElement("div");
+  div.className="order";
+  div.textContent=
+   "Order #"+order.id+" | "+order.service+
+   " | ₹"+order.amount+" | "+order.status;
+  box.appendChild(div);
  });
-}
-
-function updatePrice(){
- const service=document.getElementById("service").value;
- const price=prices[service];
- const commission=price*0.15;
-
- document.getElementById("price").innerText=
- "Total Price: ₹"+price;
-
- document.getElementById("commission").innerText=
- "Estimated 15% Commission: ₹"+commission.toFixed(2);
-
- document.getElementById("whatsappLink").style.display="none";
-}
-
-function submitOrder(event){
- event.preventDefault();
-
- const name=document.getElementById("name").value.trim();
- const username=document.getElementById("username").value.trim();
- const service=document.getElementById("service").value;
- const price=prices[service];
- const commission=price*0.15;
-
- const message=
- "New Order - M.V. Social Services\n"+
- "Name: "+name+"\n"+
- "Instagram: "+username+"\n"+
- "Service: "+service+"\n"+
- "Price: Rs."+price+"\n"+
- "Estimated 15% Commission: Rs."+commission.toFixed(2);
-
- const url="https://wa.me/919924633526?text="+encodeURIComponent(message);
-
- const link=document.getElementById("whatsappLink");
- link.href=url;
- link.style.display="block";
- link.innerText="Open WhatsApp & Send Order";
-
- link.scrollIntoView({behavior:"smooth"});
 }
 </script>
 
 </body>
-</html>
+ </html>
+ 
