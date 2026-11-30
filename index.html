@@ -1,265 +1,468 @@
-<!DOCTYPE html>  <html lang="gu">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width,initial-scale=1">  
-<title>M.V. Social Services</title>  
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  
-<style>  
-*{box-sizing:border-box}  
-body{margin:0;background:#090713;color:#fff;font-family:Arial,sans-serif}  
-header{padding:22px;text-align:center;background:linear-gradient(120deg,#210d40,#8500b8);font-size:23px;font-weight:bold}  
-.container{max-width:520px;margin:auto;padding:15px}  
-.card{background:#171126;border:1px solid #63318a;border-radius:18px;padding:20px;margin:15px 0;box-shadow:0 0 18px #8500b822}  
-h2{text-align:center;color:#e6a6ff}  
-input{width:100%;padding:14px;margin:8px 0;background:#0c0915;border:1px solid #68418b;border-radius:10px;color:white;font-size:16px}  
-button{width:100%;padding:14px;margin:7px 0;border:0;border-radius:10px;background:linear-gradient(90deg,#8b25d1,#d000b9);color:white;font-size:16px;font-weight:bold}  
-.secondary{background:#30213f}  
-.danger{background:#8b263b}  
-.small{text-align:center;color:#c9b9d8;font-size:13px;line-height:1.5}  
-.hidden{display:none!important}  
-.service,.order{padding:13px 0;border-bottom:1px solid #49345d}  
-.service{display:flex;justify-content:space-between;align-items:center;gap:10px}  
-.service button{width:auto}  
-.price{color:#e7a2ff;font-weight:bold}  
-.row{display:flex;gap:10px}  
-.stat{flex:1;background:#241638;padding:14px;border-radius:12px;text-align:center}  
-.qr{display:block;width:100%;max-width:270px;margin:15px auto;border-radius:12px}  
-</style>  
-</head>  
-<body>  <header>💜 M.V. SOCIAL SERVICES</header>  
-<div class="container">  <section id="auth">  
- <div class="card">  
-  <h2>Welcome Back</h2>  
-  <input id="username" placeholder="Username">  
-  <input id="password" type="password" placeholder="Password">  
-  <button onclick="login()">Sign In</button>  
-  <button class="secondary" onclick="signup()">Create Account</button>  
-  <button class="secondary" onclick="forgotPassword()">Forgot Password?</button>  
-  <p id="authMsg" class="small"></p>  
- </div>  
-</section>  <section id="resetPassword" class="hidden">  
- <div class="card">  
-  <h2>Reset Password</h2>  
-  <input id="newPassword" type="password" placeholder="New Password">  
-  <input id="confirmPassword" type="password" placeholder="Confirm Password">  
-  <button onclick="updateNewPassword()">Update Password</button>  
-  <p id="resetMsg" class="small"></p>  
- </div>  
-</section>  <section id="profile" class="hidden">  
- <div class="card">  
-  <h2>Complete Profile</h2>  
-  <input id="fullName" placeholder="Full Name">  
-  <input id="instagram" placeholder="Instagram Username">  
-  <button onclick="saveProfile()">Save Profile</button>  
-  <p id="profileMsg" class="small"></p>  
- </div>  
-</section>  <section id="dashboard" class="hidden">  
- <div class="card">  
-  <h2 id="welcome">Welcome</h2>  
-  <div class="row">  
-   <div class="stat">Wallet<h3 id="wallet">₹0</h3></div>  
-   <div class="stat">Orders<h3 id="orderCount">0</h3></div>  
-  </div>  
-  <button onclick="showPage('services')">Our Services</button>  
-  <button class="secondary" onclick="loadOrders()">My Orders</button>  
-  <button class="secondary" onclick="showPage('payment')">Add Payment</button>  
-  <button class="secondary hidden" id="adminButton" onclick="loadAdmin()">Admin Panel</button>  
-  <button class="secondary" onclick="logout()">Logout</button>  
- </div>  
-</section>  <section id="services" class="hidden">  
- <div class="card">  
-  <h2>Our Services</h2>  
-  <div class="service"><span>Story Promotion<br><b class="price">₹30</b></span><button onclick="placeOrder('Story Promotion',30)">Order</button></div>  
-  <div class="service"><span>Reel Promotion<br><b class="price">₹50</b></span><button onclick="placeOrder('Reel Promotion',50)">Order</button></div>  
-  <div class="service"><span>Influencer Promotion<br><b class="price">₹100</b></span><button onclick="placeOrder('Influencer Promotion',100)">Order</button></div>  
-  <p class="small">Genuine promotion only. Results are not guaranteed.</p>  
-  <button class="secondary" onclick="showPage('dashboard')">Back</button>  
- </div>  
-</section>  <section id="orders" class="hidden">  
- <div class="card">  
-  <h2>My Orders</h2>  
-  <div id="orderList">Loading...</div>  
-  <button class="secondary" onclick="showPage('dashboard')">Back</button>  
- </div>  
-</section>  <section id="payment" class="hidden">  
- <div class="card">  
-  <h2>Add Payment</h2>  
-  <img class="qr" src="https://raw.githubusercontent.com/mvsocialservice/m-v-social-service/main/payment-qr.png" alt="Payment QR">  
-  <p class="small">Scan QR to pay.</p>  
-  <input id="utr" placeholder="UTR / Transaction Reference">  
-  <input id="paymentScreenshot" type="file" accept="image/*">  
-  <p class="small">Payment submission will be enabled after secure Storage and Database setup.</p>  
-  <button class="secondary" onclick="showPage('dashboard')">Back</button>  
- </div>  
-</section>  <section id="admin" class="hidden">  
- <div class="card">  
-  <h2>Admin Panel</h2>  
-  <div id="adminOrders">Loading...</div>  
-  <button class="secondary" onclick="showPage('dashboard')">Back</button>  
- </div>  
-</section>  
-</div>  <script>  
-const SUPABASE_URL="https://vnssatesahscvmxdjdmv.supabase.co";  
-const SUPABASE_KEY="sb_publishable_Fyqj9QDEGrC2-eUAPZRyhA_xsa8Znlr";  
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);  
-let currentUser=null;  
-  
-function msg(id,t){document.getElementById(id).textContent=t}  
-function showPage(p){  
- ["auth","resetPassword","profile","dashboard","services","orders","payment","admin"].forEach(x=>document.getElementById(x).classList.add("hidden"));  
- document.getElementById(p).classList.remove("hidden");  
-}  
-  
-async function login(){  
- const username=document.getElementById("username").value.trim().toLowerCase();  
- const password=document.getElementById("password").value;  
- if(!username||!password){msg("authMsg","Username અને Password લખો.");return}  
- msg("authMsg","Login થઈ રહ્યું છે...");  
- const {data,error}=await db.functions.invoke("username-auth",{body:{action:"login",username,password}});  
- if(error||!data?.session){msg("authMsg",data?.message||error?.message||"Login Error");return}  
- const {error:e}=await db.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});  
- if(e){msg("authMsg",e.message);return}  
- await startApp();  
-}  
-  
-async function signup(){  
- const username=document.getElementById("username").value.trim().toLowerCase();  
- const password=document.getElementById("password").value;  
- if(!/^[a-z0-9._]{3,24}$/.test(username)){msg("authMsg","Username 3 થી 24 અક્ષરનો હોવો જોઈએ.");return}  
- if(password.length<8){msg("authMsg","Password ઓછામાં ઓછો 8 અક્ષરનો હોવો જોઈએ.");return}  
- msg("authMsg","Account બની રહ્યું છે...");  
- const {data,error}=await db.functions.invoke("username-auth",{body:{action:"signup",username,password}});  
- if(error||!data?.session){msg("authMsg",data?.message||error?.message||"Signup Error");return}  
- const {error:e}=await db.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});  
- if(e){msg("authMsg",e.message);return}  
- await startApp();  
-}  
-  
-async function forgotPassword(){  
- const email=prompt("તમારા Accountનું Email લખો:");  
- if(!email)return;  
- const {error}=await db.auth.resetPasswordForEmail(email,{  
-  redirectTo:location.origin+location.pathname  
- });  
- msg("authMsg",error?error.message:"Password Reset Email મોકલ્યો છે. Email તપાસો.");  
-}  
-  
-async function updateNewPassword(){  
- const p=document.getElementById("newPassword").value;  
- const c=document.getElementById("confirmPassword").value;  
- if(p.length<8){msg("resetMsg","Password ઓછામાં ઓછો 8 અક્ષરનો હોવો જોઈએ.");return}  
- if(p!==c){msg("resetMsg","બંને Password સરખા નથી.");return}  
- const {error}=await db.auth.updateUser({password:p});  
- if(error){msg("resetMsg",error.message);return}  
- msg("resetMsg","Password બદલાઈ ગયો!");  
- setTimeout(()=>{location.hash="";showPage("auth")},1500);  
-}  
-  
-function checkRecovery(){  
- if(location.hash.includes("type=recovery"))showPage("resetPassword");  
-}  
-window.addEventListener("hashchange",checkRecovery);  
-  
-async function startApp(){  
- const {data,error}=await db.auth.getUser();  
- if(error||!data.user){showPage("auth");return}  
- currentUser=data.user;  
- const {data:p,error:pe}=await db.from("Customer").select("full_name,instagram_username").eq("user_id",currentUser.id).maybeSingle();  
- if(pe){alert(pe.message);return}  
- if(!p){showPage("profile");return}  
- document.getElementById("welcome").textContent="Welcome, "+p.full_name;  
- const {count}=await db.from("orders").select("*",{count:"exact",head:true}).eq("customer_id",currentUser.id);  
- document.getElementById("orderCount").textContent=count||0;  
- const {data:a}=await db.rpc("is_admin");  
- if(a===true)document.getElementById("adminButton").classList.remove("hidden");  
- showPage("dashboard");  
-}  
-  
-async function saveProfile(){  
- const full_name=document.getElementById("fullName").value.trim();  
- const instagram_username=document.getElementById("instagram").value.trim().replace(/^@/,"");  
- if(!full_name||!instagram_username){msg("profileMsg","બધી વિગતો ભરો.");return}  
- const {error}=await db.from("Customer").insert({full_name,instagram_username,user_id:currentUser.id});  
- if(error){msg("profileMsg",error.message);return}  
- await startApp();  
-}  
-  
-async function placeOrder(service,amount){  
- const {data:p,error:pe}=await db.from("Customer").select("instagram_username").eq("user_id",currentUser.id).single();  
- if(pe||!p){alert("Profile Error");return}  
- const {error}=await db.from("orders").insert({customer_id:currentUser.id,instagram_username:p.instagram_username,service,amount,status:"Pending"});  
- if(error){alert("Order Error: "+error.message);return}  
- alert("Order Submit થયો!");  
- await startApp();  
-}  
-  
-async function loadOrders(){  
- showPage("orders");  
- const list=document.getElementById("orderList");list.textContent="Loading...";  
- const {data,error}=await db.from("orders").select("*").eq("customer_id",currentUser.id).order("created_at",{ascending:false});  
- if(error){list.textContent=error.message;return}  
- list.replaceChildren();  
- if(!data.length){list.textContent="કોઈ Order નથી.";return}  
- data.forEach(o=>{  
-  const d=document.createElement("div");d.className="order";  
-  const b=document.createElement("b");b.textContent=o.service+" — ₹"+o.amount;  
-  const s=document.createElement("p");s.textContent=o.status;s.className="small";  
-  d.append(b,s);  
-  if(String(o.status).toLowerCase()==="pending"){  
-   const btn=document.createElement("button");btn.className="danger";btn.textContent="Cancel Order";btn.onclick=()=>cancelOrder(o.id);d.append(btn);  
-  }  
-  list.append(d);  
- });  
-}  
-  
-async function cancelOrder(id){  
- if(!confirm("Order Cancel કરવો છે?"))return;  
- const {data,error}=await db.rpc("cancel_my_order",{p_order_id:id});  
- if(error){alert(error.message);return}  
- if(!data){alert("આ Order Cancel થઈ શકતો નથી.");return}  
- alert("Order Cancel થયો.");await loadOrders();  
-}  
-  
-async function loadAdmin(){  
- const {data:a,error:ae}=await db.rpc("is_admin");  
- if(ae||a!==true){alert("Admin access નથી.");return}  
- showPage("admin");  
- const list=document.getElementById("adminOrders");list.textContent="Loading...";  
- const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});  
- if(error){list.textContent=error.message;return}  
- list.replaceChildren();  
- if(!data.length){list.textContent="કોઈ Order નથી.";return}  
- data.forEach(o=>{  
-  const d=document.createElement("div");d.className="order";  
-  const b=document.createElement("b");b.textContent=o.service+" ₹"+o.amount;  
-  const s=document.createElement("p");s.textContent=o.instagram_username+" | "+o.status;s.className="small";  
-  d.append(b,s);  
-  if(String(o.status).toLowerCase()==="pending"){  
-   ["Approved","Rejected"].forEach(st=>{  
-    const btn=document.createElement("button");btn.textContent=st;  
-    btn.className=st==="Rejected"?"danger":"";  
-    btn.onclick=()=>updateOrder(o.id,st);d.append(btn);  
-   });  
-  }  
-  list.append(d);  
- });  
-}  
-  
-async function updateOrder(id,status){  
- const {error}=await db.from("orders").update({status}).eq("id",id);  
- if(error){alert(error.message);return}  
- alert("Order Updated");await loadAdmin();  
-}  
-  
-async function logout(){  
- await db.auth.signOut();currentUser=null;showPage("auth");  
-}  
-  
-(async()=>{  
- checkRecovery();  
- const {data}=await db.auth.getSession();  
- if(location.hash.includes("type=recovery"))return;  
- if(data.session)await startApp();else showPage("auth");  
-})();  
-</script>  </body>  
+
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.V. Social Services</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0915;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;text-align:center;background:linear-gradient(120deg,#351064,#761bd1)}
+h1{margin:0;font-size:25px}
+main{max-width:650px;margin:auto;padding:16px}
+.card{background:#171225;border:1px solid #39245b;border-radius:16px;padding:18px;margin:14px 0}
+h2{color:#c99aff;margin-top:0}
+input,button{width:100%;padding:13px;margin:7px 0;border-radius:9px;border:1px solid #51406d;font-size:15px}
+input{background:#0e0b19;color:white}
+button{background:linear-gradient(90deg,#7022c4,#a13bea);color:white;border:0;font-weight:bold;cursor:pointer}
+button.secondary{background:#302440}
+button.danger{background:#a52d4b}
+button:disabled{opacity:.5}
+.small{font-size:13px;color:#bcb2ca}
+.price{color:#d6a8ff;font-weight:bold}
+.hidden{display:none!important}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{width:auto;flex:1;min-width:110px}
+.item{padding:12px;background:#211832;border-radius:10px;margin:9px 0}
+.status{color:#e5baff;font-weight:bold}
+img.qr{width:100%;max-width:260px;display:block;margin:12px auto;border-radius:12px;background:white}
+a{color:#d9b4ff}
+hr{border-color:#392b4d}
+</style>
+</head>
+<body>
+<header>
+<h1>💜 M.V. Social Services</h1>
+<p>Instagram Promotion Services</p>
+</header>
+
+<main>
+<section id="authSection">
+<div class="card">
+<h2>Login</h2>
+<input id="loginUsername" placeholder="Username">
+<input id="loginPassword" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p class="small">પાસવર્ડ ભૂલી ગયા છો? Adminનો સંપર્ક કરો.</p>
+</div>
+
+<div class="card">
+<h2>Create Account</h2>
+<input id="signupName" placeholder="તમારું નામ">
+<input id="signupInstagram" placeholder="Instagram Username">
+<input id="signupUsername" placeholder="નવું Username">
+<input id="signupPassword" type="password" placeholder="નવો Password">
+<button onclick="signup()">Create Account</button>
+<p class="small">અહીં Emailની જરૂર નથી.</p>
+</div>
+</section>
+
+<section id="appSection" class="hidden">
+<div class="card">
+<h2>નમસ્તે, <span id="welcomeName">User</span> 👋</h2>
+<p>Wallet Balance: <span class="price">₹<span id="walletBalance">0</span></span></p>
+<p class="small">તમારું Wallet ફક્ત Admin દ્વારા Payment Approve થયા પછી અપડેટ થશે.</p>
+<button class="secondary" onclick="logout()">Logout</button>
+</div>
+
+<nav>
+<button onclick="showPage('homePage')">Home</button>
+<button onclick="showPage('orderPage')">My Orders</button>
+<button onclick="showPage('paymentPage')">Add Payment</button>
+<button id="adminButton" class="hidden" onclick="showPage('adminPage')">Admin Panel</button>
+</nav>
+
+<section id="homePage">
+<div class="card">
+<h2>Our Services</h2>
+<div class="item">
+<strong>Instagram Story Promotion</strong>
+<p class="price">₹30</p>
+<button onclick="placeOrder('Story Promotion',30)">Order Now</button>
+</div>
+<div class="item">
+<strong>Instagram Reel Promotion</strong>
+<p class="price">₹50</p>
+<button onclick="placeOrder('Reel Promotion',50)">Order Now</button>
+</div>
+<div class="item">
+<strong>Influencer Promotion</strong>
+<p class="price">₹100</p>
+<button onclick="placeOrder('Influencer Promotion',100)">Order Now</button>
+</div>
+<p class="small">ફક્ત સાચી અને નિયમસરની Instagram promotion સેવાઓ.</p>
+</div>
+</section>
+
+<section id="orderPage" class="hidden">
+<div class="card">
+<h2>My Orders</h2>
+<div id="myOrders">Loading...</div>
+</div>
+</section>
+
+<section id="paymentPage" class="hidden">
+<div class="card">
+<h2>Add Money to Wallet</h2>
+<p>નીચેના QR કોડથી ચુકવણી કરો.</p>
+<img class="qr" src="https://raw.githubusercontent.com/mvsocialservice/m-v-social-service/main/payment-qr.png" alt="Payment QR">
+<label>ચુકવેલી રકમ (₹)</label>
+<input id="paymentAmount" type="number" min="1" step="0.01" placeholder="જેમ કે 100">
+<label>UTR / Transaction Reference ID</label>
+<input id="paymentUTR" placeholder="UTR Number">
+<label>Payment Screenshot</label>
+<input id="paymentScreenshot" type="file" accept="image/*">
+<button id="paymentSubmit" onclick="submitPayment()">Submit Payment</button>
+<p class="small">તમારી Payment Admin ચકાસશે. Approve થયા પછી જ Walletમાં રકમ ઉમેરાશે.</p>
+<hr>
+<h2>My Payments</h2>
+<div id="myPayments">Loading...</div>
+</div>
+</section>
+
+<section id="adminPage" class="hidden">
+<div class="card">
+<h2>Admin Panel – Orders</h2>
+<div id="adminOrders">Loading...</div>
+</div>
+<div class="card">
+<h2>Admin Panel – Payments</h2>
+<div id="adminPayments">Loading...</div>
+</div>
+</section>
+</section>
+</main>
+
+<script>
+const SUPABASE_URL = "https://vnssatesahscvmxdjdmv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Fyqj9QDEGrC2-eUAPZRyhA_xsa8Znlr";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUser = null;
+let isAdmin = false;
+
+function el(id){ return document.getElementById(id); }
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+function showPage(id){
+  ["homePage","orderPage","paymentPage","adminPage"].forEach(p=>el(p).classList.add("hidden"));
+  el(id).classList.remove("hidden");
+  if(id==="orderPage") loadMyOrders();
+  if(id==="paymentPage"){loadMyPayments();loadWallet();}
+  if(id==="adminPage" && isAdmin){loadAdminOrders();loadAdminPayments();}
+}
+function message(error){
+  alert(error?.message || String(error || "કંઈક ભૂલ થઈ."));
+}
+
+async function login(){
+  const username=el("loginUsername").value.trim();
+  const password=el("loginPassword").value;
+  if(!username || !password) return alert("Username અને Password લખો.");
+  try{
+    const {data,error}=await db.functions.invoke("username-auth",{
+      body:{action:"login",username,password}
+    });
+    if(error) throw error;
+    const session=data?.session || data?.data?.session;
+    if(!session) throw new Error(data?.message || "Login થઈ શક્યું નથી.");
+    const result=await db.auth.setSession({
+      access_token:session.access_token,
+      refresh_token:session.refresh_token
+    });
+    if(result.error) throw result.error;
+    await startApp();
+  }catch(e){message(e);}
+}
+
+async function signup(){
+  const full_name=el("signupName").value.trim();
+  const instagram_username=el("signupInstagram").value.trim().replace(/^@/,"");
+  const username=el("signupUsername").value.trim();
+  const password=el("signupPassword").value;
+  if(!full_name || !instagram_username || !username || !password)
+    return alert("બધી વિગતો ભરો.");
+  if(password.length<8) return alert("Password ઓછામાં ઓછો 8 અક્ષરનો હોવો જોઈએ.");
+  try{
+    const {data,error}=await db.functions.invoke("username-auth",{
+      body:{action:"signup",username,password}
+    });
+    if(error) throw error;
+    const session=data?.session || data?.data?.session;
+    if(!session) throw new Error(data?.message || "Account બની શક્યું નથી.");
+    const result=await db.auth.setSession({
+      access_token:session.access_token,
+      refresh_token:session.refresh_token
+    });
+    if(result.error) throw result.error;
+    const {data:userData,error:userError}=await db.auth.getUser();
+    if(userError) throw userError;
+    const {error:profileError}=await db.from("Customer").insert({
+      full_name,
+      instagram_username,
+      user_id:userData.user.id
+    });
+    if(profileError) throw profileError;
+    alert("Account સફળતાપૂર્વક બન્યું!");
+    await startApp();
+  }catch(e){message(e);}
+}
+
+async function startApp(){
+  const {data,error}=await db.auth.getUser();
+  if(error || !data.user) throw new Error("Login session મળ્યું નથી.");
+  currentUser=data.user;
+  el("authSection").classList.add("hidden");
+  el("appSection").classList.remove("hidden");
+
+  const {data:profile}=await db.from("Customer")
+    .select("full_name,instagram_username")
+    .eq("user_id",currentUser.id).maybeSingle();
+
+  el("welcomeName").textContent=profile?.full_name || "User";
+  const {data:adminData,error:adminError}=await db.rpc("is_admin");
+  isAdmin=!adminError && adminData===true;
+  el("adminButton").classList.toggle("hidden",!isAdmin);
+  await loadWallet();
+  showPage("homePage");
+}
+
+async function logout(){
+  await db.auth.signOut();
+  location.reload();
+}
+
+async function loadWallet(){
+  const {data,error}=await db.rpc("my_wallet_balance");
+  if(!error) el("walletBalance").textContent=Number(data||0).toFixed(2);
+}
+
+async function placeOrder(service,amount){
+  if(!confirm(service+" – ₹"+amount+" નો Order મૂકવો છે?")) return;
+  try{
+    const {data:profile,error:profileError}=await db.from("Customer")
+      .select("instagram_username").eq("user_id",currentUser.id).single();
+    if(profileError) throw profileError;
+    const {error}=await db.from("orders").insert({
+      customer_id:currentUser.id,
+      instagram_username:profile.instagram_username,
+      service,
+      amount,
+      status:"Pending"
+    });
+    if(error) throw error;
+    alert("Order સફળતાપૂર્વક Submit થયો!");
+  }catch(e){message(e);}
+}
+
+async function loadMyOrders(){
+  const box=el("myOrders");
+  box.textContent="Loading...";
+  const {data,error}=await db.from("orders").select("*")
+    .eq("customer_id",currentUser.id).order("created_at",{ascending:false});
+  if(error){box.textContent=error.message;return;}
+  if(!data?.length){box.textContent="હજુ કોઈ Order નથી.";return;}
+  box.innerHTML=data.map(o=>`
+    <div class="item">
+      <strong>${safe(o.service)}</strong>
+      <p>Amount: ₹${safe(o.amount)}</p>
+      <p>Status: <span class="status">${safe(o.status)}</span></p>
+      <p class="small">${safe(o.created_at)}</p>
+      ${o.status==="Pending"?`<button class="danger" onclick="cancelOrder(${Number(o.id)})">Cancel Order</button>`:""}
+    </div>`).join("");
+}
+
+async function cancelOrder(id){
+  if(!confirm("આ Order Cancel કરવો છે?")) return;
+  const {error}=await db.rpc("cancel_my_order",{p_order_id:id});
+  if(error) return message(error);
+  alert("Order Cancel થયો.");
+  loadMyOrders();
+}
+
+async function submitPayment(){
+  const amount=Number(el("paymentAmount").value);
+  const utr=el("paymentUTR").value.trim();
+  const file=el("paymentScreenshot").files[0];
+  if(!amount || amount<=0) return alert("યોગ્ય Amount લખો.");
+  if(!utr) return alert("UTR Number લખો.");
+  if(!file) return alert("Payment Screenshot પસંદ કરો.");
+  if(!file.type.startsWith("image/")) return alert("ફક્ત Image ફાઇલ અપલોડ કરો.");
+  if(file.size>5*1024*1024) return alert("Screenshot 5 MBથી નાનો હોવો જોઈએ.");
+
+  const btn=el("paymentSubmit");
+  btn.disabled=true;btn.textContent="Submitting...";
+  try{
+    const cleanName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+    const path=currentUser.id+"/"+Date.now()+"-"+cleanName;
+    const {error:uploadError}=await db.storage.from("payment-screenshots")
+      .upload(path,file,{contentType:file.type,upsert:false});
+    if(uploadError) throw uploadError;
+
+    const {error:insertError}=await db.from("payments").insert({
+      customer_id:currentUser.id,
+      utr,
+      screenshot_path:path,
+      amount,
+      status:"Pending"
+    });
+    if(insertError) throw insertError;
+
+    alert("Payment વિગતો Submit થઈ! Admin ચકાસણી પછી Wallet અપડેટ થશે.");
+    el("paymentAmount").value="";
+    el("paymentUTR").value="";
+    el("paymentScreenshot").value="";
+    await loadMyPayments();
+  }catch(e){
+    if(String(e.message||"").toLowerCase().includes("duplicate") ||
+       String(e.message||"").toLowerCase().includes("unique"))
+      alert("આ UTR Number પહેલેથી Submit થયેલો છે.");
+    else message(e);
+  }finally{
+    btn.disabled=false;btn.textContent="Submit Payment";
+  }
+}
+
+async function loadMyPayments(){
+  const box=el("myPayments");
+  box.textContent="Loading...";
+  const {data,error}=await db.from("payments").select("id,created_at,utr,amount,status")
+    .eq("customer_id",currentUser.id).order("created_at",{ascending:false});
+  if(error){box.textContent=error.message;return;}
+  if(!data?.length){box.textContent="હજુ કોઈ Payment નથી.";return;}
+  box.innerHTML=data.map(p=>`
+    <div class="item">
+      <strong>₹${safe(p.amount)}</strong>
+      <p>UTR: ${safe(p.utr)}</p>
+      <p>Status: <span class="status">${safe(p.status)}</span></p>
+      <p class="small">${safe(p.created_at)}</p>
+    </div>`).join("");
+}
+
+async function loadAdminOrders(){
+  const box=el("adminOrders");
+  box.textContent="Loading...";
+  const {data,error}=await db.from("orders").select("*")
+    .order("created_at",{ascending:false});
+  if(error){box.textContent=error.message;return;}
+  if(!data?.length){box.textContent="કોઈ Orders નથી.";return;}
+  box.innerHTML=data.map(o=>`
+    <div class="item">
+      <strong>${safe(o.service)}</strong>
+      <p>Instagram: @${safe(o.instagram_username)}</p>
+      <p>Amount: ₹${safe(o.amount)}</p>
+      <p>Status: ${safe(o.status)}</p>
+      ${o.status==="Pending"?`
+        <button onclick="updateOrder(${Number(o.id)},'Approved')">Approve</button>
+        <button class="danger" onclick="updateOrder(${Number(o.id)},'Rejected')">Reject</button>`:""}
+    </div>`).join("");
+}
+
+async function updateOrder(id,status){
+  if(!isAdmin) return alert("Admin access જરૂરી છે.");
+  const {error}=await db.from("orders").update({status}).eq("id",id);
+  if(error) return message(error);
+  loadAdminOrders();
+}
+
+async function loadAdminPayments(){
+  const box=el("adminPayments");
+  box.textContent="Loading...";
+  const {data,error}=await db.from("payments").select("*")
+    .order("created_at",{ascending:false});
+  if(error){box.textContent=error.message;return;}
+  if(!data?.length){box.textContent="કોઈ Payments નથી.";return;}
+
+  box.innerHTML="";
+  for(const p of data){
+    const item=document.createElement("div");
+    item.className="item";
+    const details=document.createElement("div");
+    details.innerHTML=`
+      <strong>Payment #${safe(p.id)}</strong>
+      <p>Customer ID: ${safe(p.customer_id)}</p>
+      <p>UTR: ${safe(p.utr)}</p>
+      <p>Customer Amount: ₹${safe(p.amount)}</p>
+      <p>Status: <span class="status">${safe(p.status)}</span></p>
+      <p class="small">${safe(p.created_at)}</p>`;
+    item.appendChild(details);
+
+    const {data:urlData,error:urlError}=await db.storage
+      .from("payment-screenshots")
+      .createSignedUrl(p.screenshot_path,300);
+    if(!urlError && urlData?.signedUrl){
+      const link=document.createElement("a");
+      link.href=urlData.signedUrl;
+      link.target="_blank";
+      link.rel="noopener";
+      link.textContent="View Payment Screenshot";
+      item.appendChild(link);
+    }else{
+      const note=document.createElement("p");
+      note.className="small";
+      note.textContent="Screenshot ખોલી શકાયો નથી.";
+      item.appendChild(note);
+    }
+
+    if(p.status==="Pending"){
+      const verified=document.createElement("input");
+      verified.type="number";
+      verified.min="0.01";
+      verified.step="0.01";
+      verified.placeholder="ખરેખર મળેલી રકમ (₹)";
+      item.appendChild(verified);
+
+      const approve=document.createElement("button");
+      approve.textContent="Approve Payment";
+      approve.onclick=()=>approvePayment(p.id,verified.value);
+      item.appendChild(approve);
+
+      const reject=document.createElement("button");
+      reject.className="danger";
+      reject.textContent="Reject Payment";
+      reject.onclick=()=>rejectPayment(p.id);
+      item.appendChild(reject);
+    }
+    box.appendChild(item);
+  }
+}
+
+async function approvePayment(id,amount){
+  if(!isAdmin) return alert("Admin access જરૂરી છે.");
+  const verifiedAmount=Number(amount);
+  if(!verifiedAmount || verifiedAmount<=0)
+    return alert("ખરેખર મળેલી રકમ દાખલ કરો.");
+  if(!confirm("UTR અને બેંકમાં મળેલી રકમ ચકાસી છે?")) return;
+  const {error}=await db.rpc("approve_payment",{
+    p_payment_id:id,
+    p_verified_amount:verifiedAmount
+  });
+  if(error) return message(error);
+  alert("Payment Approved અને Wallet Credit થયું.");
+  await loadAdminPayments();
+  await loadWallet();
+}
+
+async function rejectPayment(id){
+  if(!isAdmin) return alert("Admin access જરૂરી છે.");
+  if(!confirm("આ Payment Reject કરવી છે?")) return;
+  const {error}=await db.rpc("reject_payment",{p_payment_id:id});
+  if(error) return message(error);
+  alert("Payment Reject થઈ.");
+  loadAdminPayments();
+}
+
+db.auth.getSession().then(async ({data})=>{
+  if(data.session){
+    try{await startApp();}
+    catch(e){console.error(e);await db.auth.signOut();}
+  }
+});
+</script>
+</body>
 </html>
