@@ -369,7 +369,18 @@ if(!error && data.session){
 currentUser=data.session.user;
 await startApp();
 }
-});
+});function continueEmail(){
+  const email = document.getElementById("email").value.trim();
+  const msg = document.getElementById("authMessage");
+
+  if(!email){
+    msg.innerText = "Please enter your email";
+    return;
+  }
+
+  document.getElementById("password").style.display = "block";
+  msg.innerText = "Please enter your password";
+}
 </script>
 
 </body>
