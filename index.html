@@ -5,50 +5,72 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M.V. Social Services</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#090713;color:white;
+ margin:0;background:#090711;color:white;
  font-family:Arial,sans-serif;
 }
 header{
- text-align:center;padding:30px 15px;
- background:linear-gradient(120deg,#32106d,#8d24c9,#e12a91);
+ padding:22px 15px;text-align:center;
+ background:linear-gradient(120deg,#180b2c,#54218c,#a52b9e);
 }
-header h1{margin:0;font-size:28px}
-main{max-width:800px;margin:auto;padding:15px}
+header h1{margin:0;font-size:25px}
+main{max-width:850px;margin:auto;padding:15px}
 .card{
- background:#171126;border:1px solid #7138a4;
- border-radius:17px;padding:20px;margin:16px 0;
- box-shadow:0 5px 20px #0008;
+ background:linear-gradient(145deg,#1b1429,#110d1c);
+ border:1px solid #553477;border-radius:18px;
+ padding:18px;margin:14px 0;
+ box-shadow:0 6px 22px #0007;
 }
-h2{color:#e7aaff}
+h2{color:#e4b5ff;margin-top:0}
 input,select{
  width:100%;padding:14px;margin:8px 0;
- border-radius:9px;border:1px solid #68459a;
- background:#0d0a18;color:white;font-size:15px;
+ border-radius:10px;border:1px solid #65458b;
+ background:#0d0a17;color:white;font-size:15px;
 }
 button{
  width:100%;padding:14px;margin:7px 0;
- border:0;border-radius:9px;
- background:linear-gradient(90deg,#7625ca,#d52b9c);
+ border:0;border-radius:11px;
+ background:linear-gradient(90deg,#7029bd,#d52c9b);
  color:white;font-weight:bold;font-size:15px;
  cursor:pointer;
 }
-button.secondary{background:#392454}
+button.secondary{background:#38234f}
+button.green{background:linear-gradient(90deg,#087b59,#12a879)}
+button.red{background:linear-gradient(90deg,#a52b48,#e34a65)}
 button:disabled{opacity:.5}
-.service,.order{
- padding:14px;margin:10px 0;
- background:#26163b;border-radius:10px;
-}
-.service{display:flex;justify-content:space-between}
-.price{color:#ff9be8;font-weight:bold}
-.small{color:#c5b8d8;font-size:13px;line-height:1.6}
 .hidden{display:none!important}
+.small{font-size:13px;color:#c6b8d7;line-height:1.6}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.stat{
+ background:#28183d;padding:17px;
+ border-radius:14px;text-align:center;
+ border:1px solid #59377b;
+}
+.stat strong{display:block;font-size:24px;color:#f2b8ff;margin-top:8px}
+.service{
+ background:#28183d;padding:15px;margin:10px 0;
+ border-radius:13px;border:1px solid #50316d;
+}
+.service-top{display:flex;justify-content:space-between;gap:8px}
+.price{color:#ff9de7;font-weight:bold}
+.order{
+ background:#28183d;padding:14px;
+ border-radius:12px;margin:10px 0;
+ border:1px solid #51316c;
+}
 hr{border-color:#49345f;margin:20px 0}
+.qr{
+ width:100%;max-width:270px;
+ display:block;margin:15px auto;
+ border-radius:12px;background:white;padding:8px;
+}
 footer{text-align:center;color:#aaa;padding:25px}
 </style>
 </head>
@@ -57,95 +79,151 @@ footer{text-align:center;color:#aaa;padding:25px}
 
 <header>
 <h1>💜 M.V. Social Services</h1>
-<p>Real Instagram Promotion Platform</p>
+<p>Premium Promotion Platform</p>
 </header>
 
 <main>
 
-<div class="card">
+<!-- LOGIN / SIGNUP -->
+
+<div id="authBox" class="card">
 <h2>Welcome 👋</h2>
-<p>તમારા Instagram Page અને Business માટે genuine promotion.</p>
-</div>
+<p class="small">Login અથવા Create Account કરો.</p>
 
-<!-- AUTHENTICATION -->
-
-<div class="card" id="authBox">
-
-<h2>M.V. Social Services</h2>
-<p>Welcome! Please continue</p>
-
-<input id="email" type="email"
-placeholder="Enter Email Address"
-autocomplete="email">
-
-<button id="continueBtn" onclick="continueEmail()">
-Continue with Email
-</button>
+<input id="email" type="email" placeholder="Email Address">
+<button onclick="continueEmail()">Continue</button>
 
 <div id="passwordArea" class="hidden">
-
-<input id="password" type="password"
-placeholder="Enter Password"
-autocomplete="current-password">
-
+<input id="password" type="password" placeholder="Password">
 <button onclick="login()">Login</button>
-
-<button onclick="signup()">Create Account / Sign Up</button>
-
+<button class="secondary" onclick="signup()">Create Account / Sign Up</button>
 </div>
 
-<hr>
-
-<button class="secondary" onclick="googleLogin()">
-🌐 Continue with Google
-</button>
-
+<button class="secondary" onclick="googleLogin()">🌐 Continue with Google</button>
 <p id="authMessage" class="small"></p>
-
 </div>
 
-<!-- CUSTOMER DASHBOARD -->
+<!-- CUSTOMER APP -->
 
 <div id="app" class="hidden">
 
-<div class="card">
-<h2>Customer Profile</h2>
+<!-- PROFILE -->
 
-<input id="fullName" placeholder="તમારું પૂરું નામ">
-
+<div id="profileBox" class="card hidden">
+<h2>👤 Customer Profile</h2>
+<input id="fullName" placeholder="Full Name">
 <input id="instagram" placeholder="Instagram Username">
-
 <button onclick="saveProfile()">Save Profile</button>
-
 <p id="profileMessage" class="small"></p>
 </div>
 
-<div class="card">
-<h2>Our Services</h2>
+<!-- DASHBOARD -->
 
-<div class="service">
-<span>Story Promotion</span>
+<div id="dashboard" class="hidden">
+
+<!-- ADD PAYMENT AT TOP -->
+
+<div class="card">
+<button onclick="openPayment()">💳 ADD PAYMENT</button>
+<p class="small">તમારો Payment QR જોવા માટે અહીં ક્લિક કરો.</p>
+</div>
+
+<div class="card">
+<h2>Welcome to Dashboard 👋</h2>
+<p id="welcomeName" class="small"></p>
+
+<div class="grid">
+<div class="stat">
+Wallet Balance
+<strong id="walletBalance">₹0</strong>
+</div>
+<div class="stat">
+Your Orders
+<strong id="myOrderCount">0</strong>
+</div>
+<div class="stat">
+Our Total Orders
+<strong id="totalOrderCount">--</strong>
+</div>
+<div class="stat">
+Account
+<strong style="font-size:17px">Active</strong>
+</div>
+</div>
+</div>
+
+<!-- PAYMENT PAGE -->
+
+<div id="paymentBox" class="card hidden">
+<h2>💳 Add Payment</h2>
+<p class="small">નીચે તમારો Payment QR Code સ્કેન કરો.</p>
+
+<img class="qr"
+src="https://raw.githubusercontent.com/mvsocialservice/m-v-social-service/main/payment-qr.png"
+alt="M.V. Social Services Payment QR"
+onerror="this.alt='QR image not loaded. Check GitHub file.'">
+
+<p class="small" style="text-align:center">
+QR Code સ્કેન કરીને પેમેન્ટ કરો.
+</p>
+
+<hr>
+
+<h3>Payment Details</h3>
+<input id="utrNumber" placeholder="UTR / Transaction Reference Number">
+<label class="small">Payment Screenshot પસંદ કરો</label>
+<input id="paymentScreenshot" type="file" accept="image/*">
+
+<p class="small">
+Payment Screenshot અને UTR મોકલવાની સુવિધા ચાલુ કરવા માટે સુરક્ષિત Payment Backend સેટ કરવાનું બાકી છે.
+</p>
+
+<button class="secondary" onclick="closePayment()">Back to Dashboard</button>
+</div>
+
+<!-- SERVICES -->
+
+<div class="card">
+<h2>🚀 Our Services</h2>
+<input id="searchService" placeholder="Search Services..." oninput="searchServices()">
+
+<div id="servicesList">
+
+<div class="service" data-name="story promotion">
+<div class="service-top">
+<strong>📸 Story Promotion</strong>
 <span class="price">₹30</span>
 </div>
-
-<div class="service">
-<span>Reel Promotion</span>
-<span class="price">₹50</span>
+<p class="small">Genuine Instagram Story Advertising</p>
 </div>
 
-<div class="service">
-<span>Influencer Promotion</span>
+<div class="service" data-name="reel promotion">
+<div class="service-top">
+<strong>🎬 Reel Promotion</strong>
+<span class="price">₹50</span>
+</div>
+<p class="small">Genuine Instagram Reel Advertising</p>
+</div>
+
+<div class="service" data-name="influencer promotion">
+<div class="service-top">
+<strong>⭐ Influencer Promotion</strong>
 <span class="price">₹100</span>
+</div>
+<p class="small">Promotional content through influencers</p>
+</div>
+
 </div>
 
 <p class="small">
-અહીં genuine advertising જ આપવામાં આવશે.
-Fake followers, bots અથવા guaranteed engagement નથી.
+અહીં genuine advertising જ આપવામાં આવશે. Fake followers, bots અથવા guaranteed engagement નથી.
 </p>
 </div>
 
+<!-- PLACE ORDER -->
+
 <div class="card">
-<h2>Place Your Order</h2>
+<h2>🛒 Place Your Order</h2>
 
 <select id="service">
 <option value="Story Promotion">Story Promotion - ₹30</option>
@@ -154,47 +232,33 @@ Fake followers, bots અથવા guaranteed engagement નથી.
 </select>
 
 <button onclick="placeOrder()">Submit Order</button>
-
 <p id="orderMessage" class="small"></p>
 </div>
 
+<!-- MY ORDERS -->
+
 <div class="card">
-<h2>My Orders</h2>
-
-<button class="secondary" onclick="loadOrders()">
-Refresh Orders
-</button>
-
+<h2>📦 My Orders</h2>
+<button class="secondary" onclick="loadOrders()">Refresh Orders</button>
 <div id="myOrders"></div>
 </div>
 
-<div class="card hidden" id="adminPanel">
-<h2>Admin Panel</h2>
+<!-- ADMIN -->
 
+<div id="adminPanel" class="card hidden">
+<h2>👑 Admin Panel</h2>
 <button onclick="loadAdminOrders()">View All Orders</button>
-
 <div id="adminOrders"></div>
-</div>
-
-<div class="card">
-<h2>Payment</h2>
-
-<div style="background:#26163b;text-align:center;padding:25px;border-radius:12px">
-<h3>Payment Coming Soon</h3>
-<p class="small">
-Payment સુવિધા હજી ચાલુ નથી.
-સત્તાવાર Payment વ્યવસ્થા તૈયાર થયા પછી જ ઉમેરવામાં આવશે.
-</p>
-</div>
 </div>
 
 <button class="secondary" onclick="logout()">Logout</button>
 
 </div>
+</div>
 
 <div class="card">
-<h2>Contact</h2>
-<p class="small">M.V. Social Services – Instagram Promotion</p>
+<h2>Contact Us</h2>
+<p class="small">M.V. Social Services – Genuine Instagram Promotion</p>
 </div>
 
 </main>
@@ -202,431 +266,346 @@ Payment સુવિધા હજી ચાલુ નથી.
 <footer>© 2026 M.V. Social Services</footer>
 
 <script>
+const SUPABASE_URL="https://vnssatesahscvmxdjdmv.supabase.co";
+const SUPABASE_KEY="sb_publishable_Fyqj9QDEGrC2-eUAPZRyhA_xsa8Znlr";
 
-// SUPABASE CONNECTION
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const SUPABASE_URL =
-"https://vnssatesahscvmxdjdmv.supabase.co";
+let currentUser=null;
+let profileSaved=false;
+let isAdmin=false;
 
-const SUPABASE_KEY =
-"sb_publishable_Fyqj9QDEGrC2-eUAPZRyhA_xsa8Znlr";
-
-const db = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
-
-let currentUser = null;
-let profileSaved = false;
-
-function message(id,text){
-document.getElementById(id).textContent=text;
+function msg(id,text){
+ document.getElementById(id).textContent=text;
 }
-
-// EMAIL CONTINUE
 
 function continueEmail(){
+ const email=document.getElementById("email").value.trim();
 
-const email=document.getElementById("email").value.trim();
+ if(!email){
+  msg("authMessage","Email લખો.");
+  return;
+ }
 
-if(!email){
-message("authMessage","Please enter your email.");
-return;
+ document.getElementById("passwordArea").classList.remove("hidden");
+ document.getElementById("password").focus();
 }
-
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-message("authMessage","Please enter a valid email.");
-return;
-}
-
-document.getElementById("passwordArea").classList.remove("hidden");
-
-message("authMessage","હવે Password લખીને Login અથવા Sign Up કરો.");
-
-document.getElementById("password").focus();
-
-}
-
-// SIGN UP
 
 async function signup(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
 
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
+ if(!email||password.length<6){
+  msg("authMessage","સાચો Email અને ઓછામાં ઓછો 6 અક્ષરનો Password લખો.");
+  return;
+ }
 
-if(!email || !password){
-message("authMessage","Email અને Password લખો.");
-return;
+ msg("authMessage","Creating account...");
+
+ const {data,error}=await db.auth.signUp({email,password});
+
+ if(error){
+  msg("authMessage",error.message);
+  return;
+ }
+
+ if(data.session){
+  currentUser=data.user;
+  await startApp();
+ }else{
+  msg("authMessage","Account બન્યું. Email verification પછી Login કરો.");
+ }
 }
-
-if(password.length<6){
-message("authMessage","Password ઓછામાં ઓછો 6 અક્ષરનો હોવો જોઈએ.");
-return;
-}
-
-message("authMessage","Account બનાવાઈ રહ્યું છે...");
-
-try{
-
-const {data,error}=await db.auth.signUp({
-email:email,
-password:password
-});
-
-if(error){
-message("authMessage",error.message);
-return;
-}
-
-if(data.session){
-currentUser=data.user;
-await startApp();
-}else{
-message("authMessage","Account બન્યું! Email verification કરો અને પછી Login કરો.");
-}
-
-}catch(e){
-message("authMessage","Error: "+e.message);
-}
-
-}
-
-// LOGIN
 
 async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
 
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
+ msg("authMessage","Logging in...");
 
-if(!email || !password){
-message("authMessage","Email અને Password લખો.");
-return;
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+
+ if(error){
+  msg("authMessage",error.message);
+  return;
+ }
+
+ currentUser=data.user;
+ await startApp();
 }
-
-message("authMessage","Logging in...");
-
-try{
-
-const {data,error}=await db.auth.signInWithPassword({
-email:email,
-password:password
-});
-
-if(error){
-message("authMessage",error.message);
-return;
-}
-
-currentUser=data.user;
-await startApp();
-
-}catch(e){
-message("authMessage","Error: "+e.message);
-}
-
-}
-
-// GOOGLE LOGIN
 
 async function googleLogin(){
+ const {error}=await db.auth.signInWithOAuth({
+  provider:"google",
+  options:{redirectTo:window.location.origin+window.location.pathname}
+ });
 
-message("authMessage","Google Sign In શરૂ થઈ રહ્યું છે...");
-
-try{
-
-const {error}=await db.auth.signInWithOAuth({
-provider:"google",
-options:{
-redirectTo:window.location.origin+
-window.location.pathname
+ if(error)msg("authMessage",error.message);
 }
-});
-
-if(error){
-message("authMessage",error.message);
-}
-
-}catch(e){
-message("authMessage",e.message);
-}
-
-}
-
-// START APP
 
 async function startApp(){
+ if(!currentUser)return;
 
-if(!currentUser)return;
+ document.getElementById("authBox").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
 
-document.getElementById("authBox").classList.add("hidden");
-document.getElementById("app").classList.remove("hidden");
+ const {data,error}=await db.from("Customer")
+ .select("full_name,instagram_username")
+ .eq("user_id",currentUser.id)
+ .maybeSingle();
 
-const {data,error}=await db
-.from("Customer")
-.select("full_name,instagram_username")
-.eq("user_id",currentUser.id)
-.maybeSingle();
+ if(error){
+  msg("profileMessage",error.message);
+  return;
+ }
 
-if(error){
-message("profileMessage","Profile Error: "+error.message);
-return;
+ if(data){
+  document.getElementById("fullName").value=data.full_name||"";
+  document.getElementById("instagram").value=data.instagram_username||"";
+  profileSaved=true;
+  showDashboard(data.full_name);
+ }else{
+  profileSaved=false;
+  document.getElementById("profileBox").classList.remove("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
+ }
 }
 
-if(data){
-
-document.getElementById("fullName").value=data.full_name||"";
-document.getElementById("instagram").value=data.instagram_username||"";
-profileSaved=true;
-
-}else{
-
-profileSaved=false;
-message("profileMessage","પહેલાં તમારું Profile Save કરો.");
-
+function showDashboard(name){
+ document.getElementById("profileBox").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ document.getElementById("welcomeName").textContent="Welcome, "+(name||"Customer");
+ loadOrders();
+ loadTotalOrders();
+ checkAdmin();
 }
-
-const {data:isAdmin,error:adminError}=await db.rpc("is_admin");
-
-if(!adminError && isAdmin===true){
-document.getElementById("adminPanel").classList.remove("hidden");
-}
-
-await loadOrders();
-
-}
-
-// SAVE PROFILE
 
 async function saveProfile(){
+ const fullName=document.getElementById("fullName").value.trim();
+ const instagram=document.getElementById("instagram").value.trim();
 
-if(!currentUser)return;
+ if(!fullName||!instagram){
+  msg("profileMessage","બંને માહિતી લખો.");
+  return;
+ }
 
-const fullName=document.getElementById("fullName").value.trim();
-const instagram=document.getElementById("instagram").value.trim();
+ const {data:existing,error:checkError}=await db.from("Customer")
+ .select("user_id").eq("user_id",currentUser.id).maybeSingle();
 
-if(!fullName || !instagram){
-message("profileMessage","બંને માહિતી લખો.");
-return;
+ if(checkError){
+  msg("profileMessage",checkError.message);
+  return;
+ }
+
+ let result;
+
+ if(existing){
+  result=await db.from("Customer").update({
+   full_name:fullName,instagram_username:instagram
+  }).eq("user_id",currentUser.id);
+ }else{
+  result=await db.from("Customer").insert({
+   user_id:currentUser.id,
+   full_name:fullName,
+   instagram_username:instagram
+  });
+ }
+
+ if(result.error){
+  msg("profileMessage",result.error.message);
+  return;
+ }
+
+ profileSaved=true;
+ showDashboard(fullName);
 }
 
-const {data:existing,error:checkError}=await db
-.from("Customer")
-.select("user_id")
-.eq("user_id",currentUser.id)
-.maybeSingle();
-
-if(checkError){
-message("profileMessage",checkError.message);
-return;
+function openPayment(){
+ document.getElementById("paymentBox").classList.remove("hidden");
+ document.getElementById("paymentBox").scrollIntoView({behavior:"smooth"});
 }
 
-let result;
-
-if(existing){
-
-result=await db.from("Customer")
-.update({
-full_name:fullName,
-instagram_username:instagram
-})
-.eq("user_id",currentUser.id);
-
-}else{
-
-result=await db.from("Customer")
-.insert({
-user_id:currentUser.id,
-full_name:fullName,
-instagram_username:instagram
-});
-
+function closePayment(){
+ document.getElementById("paymentBox").classList.add("hidden");
 }
 
-if(result.error){
-message("profileMessage",result.error.message);
-return;
+function searchServices(){
+ const term=document.getElementById("searchService").value.toLowerCase();
+
+ document.querySelectorAll(".service[data-name]").forEach(item=>{
+  item.style.display=item.dataset.name.includes(term)?"block":"none";
+ });
 }
-
-profileSaved=true;
-message("profileMessage","Profile સફળતાપૂર્વક Save થયું! 🎉");
-
-}
-
-// PLACE ORDER
 
 async function placeOrder(){
+ if(!currentUser||!profileSaved)return;
 
-if(!currentUser){
-message("orderMessage","પહેલાં Login કરો.");
-return;
+ const service=document.getElementById("service").value;
+ const prices={
+  "Story Promotion":30,
+  "Reel Promotion":50,
+  "Influencer Promotion":100
+ };
+
+ msg("orderMessage","Submitting Order...");
+
+ const {error}=await db.from("orders").insert({
+  customer_id:currentUser.id,
+  instagram_username:document.getElementById("instagram").value.trim(),
+  service,
+  amount:prices[service],
+  status:"pending"
+ });
+
+ if(error){
+  msg("orderMessage","Order Error: "+error.message);
+  return;
+ }
+
+ msg("orderMessage","Order Submit થયો! Admin તપાસ કરશે.");
+ await loadOrders();
+ await loadTotalOrders();
 }
-
-if(!profileSaved){
-message("orderMessage","પહેલાં તમારું Profile Save કરો.");
-return;
-}
-
-const service=document.getElementById("service").value;
-
-const prices={
-"Story Promotion":30,
-"Reel Promotion":50,
-"Influencer Promotion":100
-};
-
-const amount=prices[service];
-
-message("orderMessage","Submitting Order...");
-
-const {error}=await db.from("orders").insert({
-customer_id:currentUser.id,
-instagram_username:document.getElementById("instagram").value.trim(),
-service:service,
-amount:amount,
-status:"pending"
-});
-
-if(error){
-message("orderMessage","Order Error: "+error.message);
-return;
-}
-
-message("orderMessage","તમારો Order Submit થયો! Admin તપાસ કરશે.");
-
-await loadOrders();
-
-}
-
-// MY ORDERS
 
 async function loadOrders(){
+ if(!currentUser)return;
 
-if(!currentUser)return;
+ const box=document.getElementById("myOrders");
+ box.textContent="Loading...";
 
-const box=document.getElementById("myOrders");
-box.textContent="Loading...";
+ const {data,error}=await db.from("orders")
+ .select("id,created_at,service,amount,status")
+ .eq("customer_id",currentUser.id)
+ .order("created_at",{ascending:false});
 
-const {data,error}=await db.from("orders")
-.select("id,created_at,service,amount,status")
-.eq("customer_id",currentUser.id)
-.order("created_at",{ascending:false});
+ if(error){
+  box.textContent=error.message;
+  return;
+ }
 
-if(error){
-box.textContent=error.message;
-return;
+ box.innerHTML="";
+ document.getElementById("myOrderCount").textContent=data.length;
+
+ if(!data.length){
+  box.textContent="હજુ કોઈ Order નથી.";
+  return;
+ }
+
+ data.forEach(o=>{
+  const div=document.createElement("div");
+  div.className="order";
+  div.textContent="Order #"+o.id+" | "+o.service+" | ₹"+o.amount+" | "+o.status;
+  box.appendChild(div);
+ });
 }
 
-box.innerHTML="";
+async function loadTotalOrders(){
+ const {count,error}=await db.from("orders")
+ .select("*",{count:"exact",head:true});
 
-if(!data || data.length===0){
-box.textContent="હજુ કોઈ Order નથી.";
-return;
+ document.getElementById("totalOrderCount").textContent=
+ error?"--":count;
 }
 
-data.forEach(o=>{
+async function checkAdmin(){
+ const {data,error}=await db.rpc("is_admin");
 
-const div=document.createElement("div");
-div.className="order";
-
-div.textContent=
-"Order #"+o.id+
-" | "+o.service+
-" | ₹"+o.amount+
-" | "+o.status;
-
-box.appendChild(div);
-
-});
-
+ if(!error&&data===true){
+  isAdmin=true;
+  document.getElementById("adminPanel").classList.remove("hidden");
+ }
 }
-
-// ADMIN ORDERS
 
 async function loadAdminOrders(){
+ if(!isAdmin)return;
 
-const box=document.getElementById("adminOrders");
-box.textContent="Loading...";
+ const box=document.getElementById("adminOrders");
+ box.textContent="Loading...";
 
-const {data,error}=await db.from("orders")
-.select("id,instagram_username,service,amount,status")
-.order("created_at",{ascending:false});
+ const {data,error}=await db.from("orders")
+ .select("id,instagram_username,service,amount,status")
+ .order("created_at",{ascending:false});
 
-if(error){
-box.textContent=error.message;
-return;
+ if(error){
+  box.textContent=error.message;
+  return;
+ }
+
+ box.innerHTML="";
+
+ if(!data.length){
+  box.textContent="No Orders Found.";
+  return;
+ }
+
+ data.forEach(o=>{
+  const div=document.createElement("div");
+  div.className="order";
+
+  const info=document.createElement("p");
+  info.textContent="Order #"+o.id+" | "+o.instagram_username+
+   " | "+o.service+" | ₹"+o.amount+" | "+o.status;
+  div.appendChild(info);
+
+  const approve=document.createElement("button");
+  approve.className="green";
+  approve.textContent="✓ Approve";
+  approve.onclick=()=>updateOrder(o.id,"approved");
+
+  const reject=document.createElement("button");
+  reject.className="red";
+  reject.textContent="✕ Reject";
+  reject.onclick=()=>updateOrder(o.id,"rejected");
+
+  div.appendChild(approve);
+  div.appendChild(reject);
+  box.appendChild(div);
+ });
 }
 
-box.innerHTML="";
+async function updateOrder(id,status){
+ if(!isAdmin)return;
 
-if(!data || data.length===0){
-box.textContent="No Orders Found.";
-return;
+ const {error}=await db.from("orders")
+ .update({status})
+ .eq("id",id);
+
+ if(error){
+  alert("Update Error: "+error.message);
+  return;
+ }
+
+ alert("Order status updated: "+status);
+ await loadAdminOrders();
+ await loadOrders();
 }
-
-data.forEach(o=>{
-
-const div=document.createElement("div");
-div.className="order";
-
-div.textContent=
-"Order #"+o.id+
-" | "+o.instagram_username+
-" | "+o.service+
-" | ₹"+o.amount+
-" | "+o.status;
-
-box.appendChild(div);
-
-});
-
-}
-
-// LOGOUT
 
 async function logout(){
+ await db.auth.signOut();
+ currentUser=null;
+ profileSaved=false;
+ isAdmin=false;
 
-await db.auth.signOut();
-
-currentUser=null;
-profileSaved=false;
-
-document.getElementById("app").classList.add("hidden");
-document.getElementById("authBox").classList.remove("hidden");
-document.getElementById("passwordArea").classList.add("hidden");
-
-document.getElementById("email").value="";
-document.getElementById("password").value="";
-
-message("authMessage","Logout થયું.");
-
+ document.getElementById("app").classList.add("hidden");
+ document.getElementById("authBox").classList.remove("hidden");
+ document.getElementById("passwordArea").classList.add("hidden");
+ document.getElementById("email").value="";
+ document.getElementById("password").value="";
 }
-
-// CHECK SESSION
 
 db.auth.onAuthStateChange((event,session)=>{
+ if(event==="INITIAL_SESSION"&&session){
+  currentUser=session.user;
+  setTimeout(()=>startApp(),0);
+ }
 
-if(event==="INITIAL_SESSION" && session){
-
-currentUser=session.user;
-
-setTimeout(()=>{
-startApp();
-},0);
-
-}
-
-if(event==="SIGNED_OUT"){
-
-currentUser=null;
-
-document.getElementById("app").classList.add("hidden");
-document.getElementById("authBox").classList.remove("hidden");
-
-}
-
+ if(event==="SIGNED_OUT"){
+  currentUser=null;
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("authBox").classList.remove("hidden");
+ }
 });
-
 </script>
+
 </body>
-  </html>
-  
+</html>
