@@ -9,7 +9,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b0915;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px;text-align:center;background:linear-gradient(120deg,#351064,#761bd1)}
+header{padding:22px;text-align:center;background:linear-gradient(120deg,#351064,#761bd1)}
 h1{margin:0;font-size:25px}
 main{max-width:650px;margin:auto;padding:16px}
 .card{background:#171225;border:1px solid #39245b;border-radius:16px;padding:18px;margin:14px 0}
@@ -24,8 +24,8 @@ button:disabled{opacity:.5}
 .price{color:#d6a8ff;font-weight:bold}
 .hidden{display:none!important}
 nav{display:flex;gap:8px;flex-wrap:wrap}
-nav button{width:auto;flex:1;min-width:110px}
-.item{padding:12px;background:#211832;border-radius:10px;margin:9px 0}
+nav button{width:auto;flex:1;min-width:100px}
+.item{padding:13px;background:#211832;border-radius:10px;margin:10px 0}
 .status{color:#e5baff;font-weight:bold}
 img.qr{width:100%;max-width:260px;display:block;margin:12px auto;border-radius:12px;background:white}
 a{color:#d9b4ff}
@@ -33,12 +33,14 @@ hr{border-color:#392b4d}
 </style>
 </head>
 <body>
+
 <header>
 <h1>💜 M.V. Social Services</h1>
 <p>Instagram Promotion Services</p>
 </header>
 
 <main>
+
 <section id="authSection">
 <div class="card">
 <h2>Login</h2>
@@ -55,15 +57,16 @@ hr{border-color:#392b4d}
 <input id="signupUsername" placeholder="નવું Username">
 <input id="signupPassword" type="password" placeholder="નવો Password">
 <button onclick="signup()">Create Account</button>
-<p class="small">અહીં Emailની જરૂર નથી.</p>
+<p class="small">Emailની જરૂર નથી.</p>
 </div>
 </section>
 
 <section id="appSection" class="hidden">
+
 <div class="card">
 <h2>નમસ્તે, <span id="welcomeName">User</span> 👋</h2>
-<p>Wallet Balance: <span class="price">₹<span id="walletBalance">0</span></span></p>
-<p class="small">તમારું Wallet ફક્ત Admin દ્વારા Payment Approve થયા પછી અપડેટ થશે.</p>
+<p>Wallet Balance: <span class="price">₹<span id="walletBalance">0.00</span></span></p>
+<p class="small">Payment Admin દ્વારા Approve થયા પછી Wallet અપડેટ થશે.</p>
 <button class="secondary" onclick="logout()">Logout</button>
 </div>
 
@@ -77,22 +80,26 @@ hr{border-color:#392b4d}
 <section id="homePage">
 <div class="card">
 <h2>Our Services</h2>
+
 <div class="item">
 <strong>Instagram Story Promotion</strong>
 <p class="price">₹30</p>
 <button onclick="placeOrder('Story Promotion',30)">Order Now</button>
 </div>
+
 <div class="item">
 <strong>Instagram Reel Promotion</strong>
 <p class="price">₹50</p>
 <button onclick="placeOrder('Reel Promotion',50)">Order Now</button>
 </div>
+
 <div class="item">
 <strong>Influencer Promotion</strong>
 <p class="price">₹100</p>
 <button onclick="placeOrder('Influencer Promotion',100)">Order Now</button>
 </div>
-<p class="small">ફક્ત સાચી અને નિયમસરની Instagram promotion સેવાઓ.</p>
+
+<p class="small">ફક્ત સાચી અને નિયમસરની Instagram Promotion સેવાઓ.</p>
 </div>
 </section>
 
@@ -106,16 +113,20 @@ hr{border-color:#392b4d}
 <section id="paymentPage" class="hidden">
 <div class="card">
 <h2>Add Money to Wallet</h2>
-<p>નીચેના QR કોડથી ચુકવણી કરો.</p>
 <img class="qr" src="https://raw.githubusercontent.com/mvsocialservice/m-v-social-service/main/payment-qr.png" alt="Payment QR">
-<label>ચુકવેલી રકમ (₹)</label>
-<input id="paymentAmount" type="number" min="1" step="0.01" placeholder="જેમ કે 100">
-<label>UTR / Transaction Reference ID</label>
+
+<label>Amount (₹)</label>
+<input id="paymentAmount" type="number" min="1" step="0.01" placeholder="Amount">
+
+<label>UTR Number</label>
 <input id="paymentUTR" placeholder="UTR Number">
+
 <label>Payment Screenshot</label>
 <input id="paymentScreenshot" type="file" accept="image/*">
+
 <button id="paymentSubmit" onclick="submitPayment()">Submit Payment</button>
-<p class="small">તમારી Payment Admin ચકાસશે. Approve થયા પછી જ Walletમાં રકમ ઉમેરાશે.</p>
+<p class="small">Admin ચકાસણી પછી જ Walletમાં રકમ ઉમેરાશે.</p>
+
 <hr>
 <h2>My Payments</h2>
 <div id="myPayments">Loading...</div>
@@ -127,341 +138,474 @@ hr{border-color:#392b4d}
 <h2>Admin Panel – Orders</h2>
 <div id="adminOrders">Loading...</div>
 </div>
+
 <div class="card">
 <h2>Admin Panel – Payments</h2>
 <div id="adminPayments">Loading...</div>
 </div>
 </section>
+
 </section>
 </main>
 
 <script>
-const SUPABASE_URL = "https://vnssatesahscvmxdjdmv.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Fyqj9QDEGrC2-eUAPZRyhA_xsa8Znlr";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL="https://vnssatesahscvmxdjdmv.supabase.co";
+const SUPABASE_KEY="sb_publishable_Fyqj9QDEGrC2-eUAPZRyhA_xsa8Znlr";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let currentUser = null;
-let isAdmin = false;
+let currentUser=null;
+let isAdmin=false;
 
-function el(id){ return document.getElementById(id); }
+function el(id){return document.getElementById(id);}
+
 function safe(value){
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
-function showPage(id){
-  ["homePage","orderPage","paymentPage","adminPage"].forEach(p=>el(p).classList.add("hidden"));
-  el(id).classList.remove("hidden");
-  if(id==="orderPage") loadMyOrders();
-  if(id==="paymentPage"){loadMyPayments();loadWallet();}
-  if(id==="adminPage" && isAdmin){loadAdminOrders();loadAdminPayments();}
-}
+
 function message(error){
-  alert(error?.message || String(error || "કંઈક ભૂલ થઈ."));
+ alert(error?.message||String(error||"કંઈક ભૂલ થઈ."));
+}
+
+function showPage(id){
+ ["homePage","orderPage","paymentPage","adminPage"].forEach(p=>el(p).classList.add("hidden"));
+ el(id).classList.remove("hidden");
+
+ if(id==="orderPage")loadMyOrders();
+ if(id==="paymentPage"){loadMyPayments();loadWallet();}
+ if(id==="adminPage"&&isAdmin){loadAdminOrders();loadAdminPayments();}
 }
 
 async function login(){
-  const username=el("loginUsername").value.trim();
-  const password=el("loginPassword").value;
-  if(!username || !password) return alert("Username અને Password લખો.");
-  try{
-    const {data,error}=await db.functions.invoke("username-auth",{
-      body:{action:"login",username,password}
-    });
-    if(error) throw error;
-    const session=data?.session || data?.data?.session;
-    if(!session) throw new Error(data?.message || "Login થઈ શક્યું નથી.");
-    const result=await db.auth.setSession({
-      access_token:session.access_token,
-      refresh_token:session.refresh_token
-    });
-    if(result.error) throw result.error;
-    await startApp();
-  }catch(e){message(e);}
+ const username=el("loginUsername").value.trim();
+ const password=el("loginPassword").value;
+
+ if(!username||!password)return alert("Username અને Password લખો.");
+
+ try{
+  const {data,error}=await db.functions.invoke("username-auth",{
+   body:{action:"login",username,password}
+  });
+  if(error)throw error;
+
+  const session=data?.session||data?.data?.session;
+  if(!session)throw new Error(data?.message||"Login થઈ શક્યું નથી.");
+
+  const result=await db.auth.setSession({
+   access_token:session.access_token,
+   refresh_token:session.refresh_token
+  });
+  if(result.error)throw result.error;
+
+  await startApp();
+ }catch(e){message(e);}
 }
 
 async function signup(){
-  const full_name=el("signupName").value.trim();
-  const instagram_username=el("signupInstagram").value.trim().replace(/^@/,"");
-  const username=el("signupUsername").value.trim();
-  const password=el("signupPassword").value;
-  if(!full_name || !instagram_username || !username || !password)
-    return alert("બધી વિગતો ભરો.");
-  if(password.length<8) return alert("Password ઓછામાં ઓછો 8 અક્ષરનો હોવો જોઈએ.");
-  try{
-    const {data,error}=await db.functions.invoke("username-auth",{
-      body:{action:"signup",username,password}
-    });
-    if(error) throw error;
-    const session=data?.session || data?.data?.session;
-    if(!session) throw new Error(data?.message || "Account બની શક્યું નથી.");
-    const result=await db.auth.setSession({
-      access_token:session.access_token,
-      refresh_token:session.refresh_token
-    });
-    if(result.error) throw result.error;
-    const {data:userData,error:userError}=await db.auth.getUser();
-    if(userError) throw userError;
-    const {error:profileError}=await db.from("Customer").insert({
-      full_name,
-      instagram_username,
-      user_id:userData.user.id
-    });
-    if(profileError) throw profileError;
-    alert("Account સફળતાપૂર્વક બન્યું!");
-    await startApp();
-  }catch(e){message(e);}
+ const full_name=el("signupName").value.trim();
+ const instagram_username=el("signupInstagram").value.trim().replace(/^@/,"");
+ const username=el("signupUsername").value.trim();
+ const password=el("signupPassword").value;
+
+ if(!full_name||!instagram_username||!username||!password)
+  return alert("બધી વિગતો ભરો.");
+
+ if(password.length<8)
+  return alert("Password ઓછામાં ઓછો 8 અક્ષરનો હોવો જોઈએ.");
+
+ try{
+  const {data,error}=await db.functions.invoke("username-auth",{
+   body:{action:"signup",username,password}
+  });
+  if(error)throw error;
+
+  const session=data?.session||data?.data?.session;
+  if(!session)throw new Error(data?.message||"Account બની શક્યું નથી.");
+
+  const result=await db.auth.setSession({
+   access_token:session.access_token,
+   refresh_token:session.refresh_token
+  });
+  if(result.error)throw result.error;
+
+  const {data:userData,error:userError}=await db.auth.getUser();
+  if(userError)throw userError;
+
+  const {error:profileError}=await db.from("Customer").insert({
+   full_name,
+   instagram_username,
+   user_id:userData.user.id
+  });
+  if(profileError)throw profileError;
+
+  alert("Account સફળતાપૂર્વક બન્યું!");
+  await startApp();
+ }catch(e){message(e);}
 }
 
 async function startApp(){
-  const {data,error}=await db.auth.getUser();
-  if(error || !data.user) throw new Error("Login session મળ્યું નથી.");
-  currentUser=data.user;
-  el("authSection").classList.add("hidden");
-  el("appSection").classList.remove("hidden");
+ const {data,error}=await db.auth.getUser();
+ if(error||!data.user)throw new Error("Login session મળ્યું નથી.");
 
-  const {data:profile}=await db.from("Customer")
-    .select("full_name,instagram_username")
-    .eq("user_id",currentUser.id).maybeSingle();
+ currentUser=data.user;
 
-  el("welcomeName").textContent=profile?.full_name || "User";
-  const {data:adminData,error:adminError}=await db.rpc("is_admin");
-  isAdmin=!adminError && adminData===true;
-  el("adminButton").classList.toggle("hidden",!isAdmin);
-  await loadWallet();
-  showPage("homePage");
+ el("authSection").classList.add("hidden");
+ el("appSection").classList.remove("hidden");
+
+ const {data:profile}=await db.from("Customer")
+  .select("full_name,instagram_username")
+  .eq("user_id",currentUser.id).maybeSingle();
+
+ el("welcomeName").textContent=profile?.full_name||"User";
+
+ const {data:adminData,error:adminError}=await db.rpc("is_admin");
+ isAdmin=!adminError&&adminData===true;
+
+ el("adminButton").classList.toggle("hidden",!isAdmin);
+
+ await loadWallet();
+ showPage("homePage");
 }
 
 async function logout(){
-  await db.auth.signOut();
-  location.reload();
+ await db.auth.signOut();
+ location.reload();
 }
 
 async function loadWallet(){
-  const {data,error}=await db.rpc("my_wallet_balance");
-  if(!error) el("walletBalance").textContent=Number(data||0).toFixed(2);
+ const {data,error}=await db.rpc("my_wallet_balance");
+ if(!error)el("walletBalance").textContent=Number(data||0).toFixed(2);
 }
 
 async function placeOrder(service,amount){
-  if(!confirm(service+" – ₹"+amount+" નો Order મૂકવો છે?")) return;
-  try{
-    const {data:profile,error:profileError}=await db.from("Customer")
-      .select("instagram_username").eq("user_id",currentUser.id).single();
-    if(profileError) throw profileError;
-    const {error}=await db.from("orders").insert({
-      customer_id:currentUser.id,
-      instagram_username:profile.instagram_username,
-      service,
-      amount,
-      status:"Pending"
-    });
-    if(error) throw error;
-    alert("Order સફળતાપૂર્વક Submit થયો!");
-  }catch(e){message(e);}
+ if(!confirm(service+" – ₹"+amount+" નો Order મૂકવો છે?"))return;
+
+ try{
+  const {data:profile,error:profileError}=await db.from("Customer")
+   .select("instagram_username")
+   .eq("user_id",currentUser.id).single();
+
+  if(profileError)throw profileError;
+
+  const {error}=await db.from("orders").insert({
+   customer_id:currentUser.id,
+   instagram_username:profile.instagram_username,
+   service,
+   amount,
+   status:"Pending"
+  });
+
+  if(error)throw error;
+  alert("Order સફળતાપૂર્વક Submit થયો!");
+ }catch(e){message(e);}
 }
 
 async function loadMyOrders(){
-  const box=el("myOrders");
-  box.textContent="Loading...";
-  const {data,error}=await db.from("orders").select("*")
-    .eq("customer_id",currentUser.id).order("created_at",{ascending:false});
-  if(error){box.textContent=error.message;return;}
-  if(!data?.length){box.textContent="હજુ કોઈ Order નથી.";return;}
-  box.innerHTML=data.map(o=>`
-    <div class="item">
-      <strong>${safe(o.service)}</strong>
-      <p>Amount: ₹${safe(o.amount)}</p>
-      <p>Status: <span class="status">${safe(o.status)}</span></p>
-      <p class="small">${safe(o.created_at)}</p>
-      ${o.status==="Pending"?`<button class="danger" onclick="cancelOrder(${Number(o.id)})">Cancel Order</button>`:""}
-    </div>`).join("");
+ const box=el("myOrders");
+ box.textContent="Loading...";
+
+ const {data,error}=await db.from("orders").select("*")
+  .eq("customer_id",currentUser.id)
+  .order("created_at",{ascending:false});
+
+ if(error){box.textContent=error.message;return;}
+ if(!data?.length){box.textContent="હજુ કોઈ Order નથી.";return;}
+
+ box.innerHTML=data.map(o=>`
+  <div class="item">
+   <strong>${safe(o.service)}</strong>
+   <p>Amount: ₹${safe(o.amount)}</p>
+   <p>Status: <span class="status">${safe(o.status)}</span></p>
+   <p class="small">${safe(o.created_at)}</p>
+   ${String(o.status||"").trim().toLowerCase()==="pending"
+    ?`<button class="danger" onclick="cancelOrder(${Number(o.id)})">Cancel Order</button>`:""}
+  </div>
+ `).join("");
 }
 
 async function cancelOrder(id){
-  if(!confirm("આ Order Cancel કરવો છે?")) return;
-  const {error}=await db.rpc("cancel_my_order",{p_order_id:id});
-  if(error) return message(error);
-  alert("Order Cancel થયો.");
-  loadMyOrders();
+ if(!confirm("આ Order Cancel કરવો છે?"))return;
+
+ const {error}=await db.rpc("cancel_my_order",{p_order_id:id});
+ if(error)return message(error);
+
+ alert("Order Cancel થયો.");
+ loadMyOrders();
 }
 
-async function submitPayment(){
-  const amount=Number(el("paymentAmount").value);
-  const utr=el("paymentUTR").value.trim();
-  const file=el("paymentScreenshot").files[0];
-  if(!amount || amount<=0) return alert("યોગ્ય Amount લખો.");
-  if(!utr) return alert("UTR Number લખો.");
-  if(!file) return alert("Payment Screenshot પસંદ કરો.");
-  if(!file.type.startsWith("image/")) return alert("ફક્ત Image ફાઇલ અપલોડ કરો.");
-  if(file.size>5*1024*1024) return alert("Screenshot 5 MBથી નાનો હોવો જોઈએ.");
-
-  const btn=el("paymentSubmit");
-  btn.disabled=true;btn.textContent="Submitting...";
-  try{
-    const cleanName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-    const path=currentUser.id+"/"+Date.now()+"-"+cleanName;
-    const {error:uploadError}=await db.storage.from("payment-screenshots")
-      .upload(path,file,{contentType:file.type,upsert:false});
-    if(uploadError) throw uploadError;
-
-    const {error:insertError}=await db.from("payments").insert({
-      customer_id:currentUser.id,
-      utr,
-      screenshot_path:path,
-      amount,
-      status:"Pending"
-    });
-    if(insertError) throw insertError;
-
-    alert("Payment વિગતો Submit થઈ! Admin ચકાસણી પછી Wallet અપડેટ થશે.");
-    el("paymentAmount").value="";
-    el("paymentUTR").value="";
-    el("paymentScreenshot").value="";
-    await loadMyPayments();
-  }catch(e){
-    if(String(e.message||"").toLowerCase().includes("duplicate") ||
-       String(e.message||"").toLowerCase().includes("unique"))
-      alert("આ UTR Number પહેલેથી Submit થયેલો છે.");
-    else message(e);
-  }finally{
-    btn.disabled=false;btn.textContent="Submit Payment";
-  }
-}
-
-async function loadMyPayments(){
-  const box=el("myPayments");
-  box.textContent="Loading...";
-  const {data,error}=await db.from("payments").select("id,created_at,utr,amount,status")
-    .eq("customer_id",currentUser.id).order("created_at",{ascending:false});
-  if(error){box.textContent=error.message;return;}
-  if(!data?.length){box.textContent="હજુ કોઈ Payment નથી.";return;}
-  box.innerHTML=data.map(p=>`
-    <div class="item">
-      <strong>₹${safe(p.amount)}</strong>
-      <p>UTR: ${safe(p.utr)}</p>
-      <p>Status: <span class="status">${safe(p.status)}</span></p>
-      <p class="small">${safe(p.created_at)}</p>
-    </div>`).join("");
-}
+/* ADMIN ORDERS – FIXED BUTTON DISPLAY */
 
 async function loadAdminOrders(){
-  const box=el("adminOrders");
-  box.textContent="Loading...";
-  const {data,error}=await db.from("orders").select("*")
-    .order("created_at",{ascending:false});
-  if(error){box.textContent=error.message;return;}
-  if(!data?.length){box.textContent="કોઈ Orders નથી.";return;}
-  box.innerHTML=data.map(o=>`
-    <div class="item">
-      <strong>${safe(o.service)}</strong>
-      <p>Instagram: @${safe(o.instagram_username)}</p>
-      <p>Amount: ₹${safe(o.amount)}</p>
-      <p>Status: ${safe(o.status)}</p>
-      ${o.status==="Pending"?`
-        <button onclick="updateOrder(${Number(o.id)},'Approved')">Approve</button>
-        <button class="danger" onclick="updateOrder(${Number(o.id)},'Rejected')">Reject</button>`:""}
-    </div>`).join("");
+ const box=el("adminOrders");
+ box.textContent="Loading...";
+
+ if(!isAdmin){
+  box.textContent="Admin access જરૂરી છે.";
+  return;
+ }
+
+ const {data,error}=await db.from("orders")
+  .select("*")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  box.textContent="Orders Error: "+error.message;
+  return;
+ }
+
+ if(!data||data.length===0){
+  box.textContent="કોઈ Orders નથી.";
+  return;
+ }
+
+ box.innerHTML="";
+
+ data.forEach(o=>{
+  const item=document.createElement("div");
+  item.className="item";
+
+  const status=String(o.status||"").trim().toLowerCase();
+
+  item.innerHTML=`
+   <strong>${safe(o.service)}</strong>
+   <p>Instagram: @${safe(o.instagram_username)}</p>
+   <p>Amount: ₹${safe(o.amount)}</p>
+   <p>Status: <span class="status">${safe(o.status)}</span></p>
+   <p class="small">${safe(o.created_at)}</p>
+  `;
+
+  if(status==="pending"){
+   const approve=document.createElement("button");
+   approve.textContent="Approve";
+   approve.onclick=()=>updateOrder(Number(o.id),"Approved");
+
+   const reject=document.createElement("button");
+   reject.className="danger";
+   reject.textContent="Reject";
+   reject.onclick=()=>updateOrder(Number(o.id),"Rejected");
+
+   item.appendChild(approve);
+   item.appendChild(reject);
+  }
+
+  box.appendChild(item);
+ });
 }
 
 async function updateOrder(id,status){
-  if(!isAdmin) return alert("Admin access જરૂરી છે.");
-  const {error}=await db.from("orders").update({status}).eq("id",id);
-  if(error) return message(error);
-  loadAdminOrders();
+ if(!isAdmin)return alert("Admin access જરૂરી છે.");
+
+ if(!confirm("Order "+status+" કરવો છે?"))return;
+
+ const {error}=await db.from("orders")
+  .update({status:status})
+  .eq("id",id);
+
+ if(error){
+  alert("Order Update Error: "+error.message);
+  return;
+ }
+
+ alert("Order "+status+" થયો!");
+ await loadAdminOrders();
 }
 
-async function loadAdminPayments(){
-  const box=el("adminPayments");
-  box.textContent="Loading...";
-  const {data,error}=await db.from("payments").select("*")
-    .order("created_at",{ascending:false});
-  if(error){box.textContent=error.message;return;}
-  if(!data?.length){box.textContent="કોઈ Payments નથી.";return;}
+/* CUSTOMER PAYMENT */
 
-  box.innerHTML="";
-  for(const p of data){
-    const item=document.createElement("div");
-    item.className="item";
-    const details=document.createElement("div");
-    details.innerHTML=`
-      <strong>Payment #${safe(p.id)}</strong>
-      <p>Customer ID: ${safe(p.customer_id)}</p>
-      <p>UTR: ${safe(p.utr)}</p>
-      <p>Customer Amount: ₹${safe(p.amount)}</p>
-      <p>Status: <span class="status">${safe(p.status)}</span></p>
-      <p class="small">${safe(p.created_at)}</p>`;
-    item.appendChild(details);
+async function submitPayment(){
+ const amount=Number(el("paymentAmount").value);
+ const utr=el("paymentUTR").value.trim();
+ const file=el("paymentScreenshot").files[0];
 
-    const {data:urlData,error:urlError}=await db.storage
-      .from("payment-screenshots")
-      .createSignedUrl(p.screenshot_path,300);
-    if(!urlError && urlData?.signedUrl){
-      const link=document.createElement("a");
-      link.href=urlData.signedUrl;
-      link.target="_blank";
-      link.rel="noopener";
-      link.textContent="View Payment Screenshot";
-      item.appendChild(link);
-    }else{
-      const note=document.createElement("p");
-      note.className="small";
-      note.textContent="Screenshot ખોલી શકાયો નથી.";
-      item.appendChild(note);
-    }
+ if(!amount||amount<=0)return alert("યોગ્ય Amount લખો.");
+ if(!utr)return alert("UTR Number લખો.");
+ if(!file)return alert("Payment Screenshot પસંદ કરો.");
+ if(!file.type.startsWith("image/"))return alert("ફક્ત Image ફાઇલ અપલોડ કરો.");
+ if(file.size>5*1024*1024)return alert("Screenshot 5 MBથી નાનો હોવો જોઈએ.");
 
-    if(p.status==="Pending"){
-      const verified=document.createElement("input");
-      verified.type="number";
-      verified.min="0.01";
-      verified.step="0.01";
-      verified.placeholder="ખરેખર મળેલી રકમ (₹)";
-      item.appendChild(verified);
+ const btn=el("paymentSubmit");
+ btn.disabled=true;
+ btn.textContent="Submitting...";
 
-      const approve=document.createElement("button");
-      approve.textContent="Approve Payment";
-      approve.onclick=()=>approvePayment(p.id,verified.value);
-      item.appendChild(approve);
+ try{
+  const cleanName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path=currentUser.id+"/"+Date.now()+"-"+cleanName;
 
-      const reject=document.createElement("button");
-      reject.className="danger";
-      reject.textContent="Reject Payment";
-      reject.onclick=()=>rejectPayment(p.id);
-      item.appendChild(reject);
-    }
-    box.appendChild(item);
+  const {error:uploadError}=await db.storage
+   .from("payment-screenshots")
+   .upload(path,file,{contentType:file.type,upsert:false});
+
+  if(uploadError)throw uploadError;
+
+  const {error:insertError}=await db.from("payments").insert({
+   customer_id:currentUser.id,
+   utr,
+   screenshot_path:path,
+   amount,
+   status:"Pending"
+  });
+
+  if(insertError)throw insertError;
+
+  alert("Payment Submit થઈ! Admin ચકાસણી પછી Wallet અપડેટ થશે.");
+
+  el("paymentAmount").value="";
+  el("paymentUTR").value="";
+  el("paymentScreenshot").value="";
+
+  await loadMyPayments();
+
+ }catch(e){
+  if(String(e.message||"").toLowerCase().includes("duplicate")||
+     String(e.message||"").toLowerCase().includes("unique")){
+   alert("આ UTR Number પહેલેથી Submit થયેલો છે.");
+  }else{
+   message(e);
   }
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Submit Payment";
+ }
+}
+
+async function loadMyPayments(){
+ const box=el("myPayments");
+ box.textContent="Loading...";
+
+ const {data,error}=await db.from("payments")
+  .select("id,created_at,utr,amount,status")
+  .eq("customer_id",currentUser.id)
+  .order("created_at",{ascending:false});
+
+ if(error){box.textContent=error.message;return;}
+ if(!data?.length){box.textContent="હજુ કોઈ Payment નથી.";return;}
+
+ box.innerHTML=data.map(p=>`
+  <div class="item">
+   <strong>₹${safe(p.amount)}</strong>
+   <p>UTR: ${safe(p.utr)}</p>
+   <p>Status: <span class="status">${safe(p.status)}</span></p>
+   <p class="small">${safe(p.created_at)}</p>
+  </div>
+ `).join("");
+}
+
+/* ADMIN PAYMENTS */
+
+async function loadAdminPayments(){
+ const box=el("adminPayments");
+ box.textContent="Loading...";
+
+ if(!isAdmin){
+  box.textContent="Admin access જરૂરી છે.";
+  return;
+ }
+
+ const {data,error}=await db.from("payments")
+  .select("*")
+  .order("created_at",{ascending:false});
+
+ if(error){box.textContent=error.message;return;}
+ if(!data?.length){box.textContent="કોઈ Payments નથી.";return;}
+
+ box.innerHTML="";
+
+ for(const p of data){
+  const item=document.createElement("div");
+  item.className="item";
+
+  const details=document.createElement("div");
+  details.innerHTML=`
+   <strong>Payment #${safe(p.id)}</strong>
+   <p>Customer ID: ${safe(p.customer_id)}</p>
+   <p>UTR: ${safe(p.utr)}</p>
+   <p>Amount: ₹${safe(p.amount)}</p>
+   <p>Status: <span class="status">${safe(p.status)}</span></p>
+  `;
+  item.appendChild(details);
+
+  const {data:urlData,error:urlError}=await db.storage
+   .from("payment-screenshots")
+   .createSignedUrl(p.screenshot_path,300);
+
+  if(!urlError&&urlData?.signedUrl){
+   const link=document.createElement("a");
+   link.href=urlData.signedUrl;
+   link.target="_blank";
+   link.rel="noopener";
+   link.textContent="View Screenshot";
+   item.appendChild(link);
+  }
+
+  if(String(p.status||"").trim().toLowerCase()==="pending"){
+   const verified=document.createElement("input");
+   verified.type="number";
+   verified.min="0.01";
+   verified.step="0.01";
+   verified.placeholder="Verified Amount (₹)";
+   item.appendChild(verified);
+
+   const approve=document.createElement("button");
+   approve.textContent="Approve Payment";
+   approve.onclick=()=>approvePayment(p.id,verified.value);
+   item.appendChild(approve);
+
+   const reject=document.createElement("button");
+   reject.className="danger";
+   reject.textContent="Reject Payment";
+   reject.onclick=()=>rejectPayment(p.id);
+   item.appendChild(reject);
+  }
+
+  box.appendChild(item);
+ }
 }
 
 async function approvePayment(id,amount){
-  if(!isAdmin) return alert("Admin access જરૂરી છે.");
-  const verifiedAmount=Number(amount);
-  if(!verifiedAmount || verifiedAmount<=0)
-    return alert("ખરેખર મળેલી રકમ દાખલ કરો.");
-  if(!confirm("UTR અને બેંકમાં મળેલી રકમ ચકાસી છે?")) return;
-  const {error}=await db.rpc("approve_payment",{
-    p_payment_id:id,
-    p_verified_amount:verifiedAmount
-  });
-  if(error) return message(error);
-  alert("Payment Approved અને Wallet Credit થયું.");
-  await loadAdminPayments();
-  await loadWallet();
+ if(!isAdmin)return alert("Admin access જરૂરી છે.");
+
+ const verifiedAmount=Number(amount);
+ if(!verifiedAmount||verifiedAmount<=0)
+  return alert("ખરેખર મળેલી રકમ લખો.");
+
+ if(!confirm("UTR અને ખરેખર મળેલી રકમ ચકાસી છે?"))return;
+
+ const {error}=await db.rpc("approve_payment",{
+  p_payment_id:id,
+  p_verified_amount:verifiedAmount
+ });
+
+ if(error)return message(error);
+
+ alert("Payment Approved અને Wallet Credit થયું!");
+ await loadAdminPayments();
+ await loadWallet();
 }
 
 async function rejectPayment(id){
-  if(!isAdmin) return alert("Admin access જરૂરી છે.");
-  if(!confirm("આ Payment Reject કરવી છે?")) return;
-  const {error}=await db.rpc("reject_payment",{p_payment_id:id});
-  if(error) return message(error);
-  alert("Payment Reject થઈ.");
-  loadAdminPayments();
+ if(!isAdmin)return alert("Admin access જરૂરી છે.");
+ if(!confirm("Payment Reject કરવી છે?"))return;
+
+ const {error}=await db.rpc("reject_payment",{
+  p_payment_id:id
+ });
+
+ if(error)return message(error);
+
+ alert("Payment Reject થઈ.");
+ await loadAdminPayments();
 }
 
-db.auth.getSession().then(async ({data})=>{
-  if(data.session){
-    try{await startApp();}
-    catch(e){console.error(e);await db.auth.signOut();}
+db.auth.getSession().then(async({data})=>{
+ if(data.session){
+  try{
+   await startApp();
+  }catch(e){
+   console.error(e);
+   await db.auth.signOut();
   }
+ }
 });
 </script>
 </body>
