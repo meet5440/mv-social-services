@@ -261,7 +261,7 @@ async function loadWallet(){
 /* SECURE ORDER – APPROVED WALLET BALANCE REQUIRED */
 
 async function placeOrder(service,amount){
- if(!currentUser)return alert("પહેલાં Login કરો.");
+ if(!currentUser)return alert("Please Login first.");
 
  if(!confirm(service+" – ₹"+amount+" નો Order મૂકવો છે?"))return;
 
@@ -277,17 +277,25 @@ async function placeOrder(service,amount){
    p_service:service
   });
 
-  if(error)throw error;
+  if(error){
+   if(String(error.message).toLowerCase().includes("insufficient")){
+    alert(
+     "ગુજરાતી: પહેલાં Payment કરો, ત્યારબાદ જ Order આપી શકશો.\n\n"+
+     "हिन्दी: पहले Payment करें, उसके बाद ही Order दे सकते हैं।\n\n"+
+     "English: Please make the payment first. You can place your order only after payment is approved."
+    );
+    showPage("paymentPage");
+    return;
+   }
+   throw error;
+  }
 
   alert("Order સફળતાપૂર્વક Submit થયો! Order ID: "+data);
   await loadWallet();
   await loadMyOrders();
 
  }catch(e){
-  if(String(e.message||"").toLowerCase().includes("insufficient"))
-   alert("તમારા Wallet માં પૂરતું Approved Balance નથી. પહેલાં Wallet માં પૈસા ઉમેરો.");
-  else
-   message(e);
+  message(e);
  }
 }
 
