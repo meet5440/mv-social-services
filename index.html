@@ -41,13 +41,29 @@ footer{text-align:center;color:#aaa;padding:25px}
 </div>
 
 <div class="card" id="authBox">
-<h2>Customer Login / Signup</h2>
-<input id="email" type="email" placeholder="Email Address">
-<input id="password" type="password" placeholder="Password">
-<button onclick="signup()">Create Account</button>
-<button onclick="login()">Login</button>
-<p id="authMessage" class="small"></p>
+  <h2>M.V. Social Services</h2>
+  <p>Welcome! Please continue</p>
+
+  <input id="email" type="email"
+    placeholder="Enter Email Address">
+
+  <button onclick="continueEmail()">
+    Continue with Email
+  </button>
+
+  <hr>
+
+  <button onclick="signup()">
+    Sign Up
+  </button>
+
+  <button onclick="googleLogin()">
+    Continue with Google
+  </button>
+
+  <p id="authMessage" class="small"></p>
 </div>
+  
 
 <div id="app" class="hidden">
 
